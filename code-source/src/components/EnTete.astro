@@ -1,0 +1,33 @@
+---
+/**
+ * En-tête : le bouton « Voir le CV » pendant l'animation, puis le nom et le menu.
+ */
+interface Props {
+  nom: string;
+}
+const { nom } = Astro.props;
+
+/** Identifiant de la section (voir rendu/sections/) et texte du lien. */
+const MENU = [
+  { id: 'experiences', texte: 'Expériences' },
+  { id: 'projets', texte: 'Projets' },
+  { id: 'facon', texte: 'Façon de travailler' },
+  { id: 'competences', texte: 'Compétences' },
+  { id: 'engagements', texte: 'Aviation' },
+  { id: 'contact', texte: 'Contact' },
+];
+---
+
+<header>
+  <a class="nom" href="#piste">
+    {nom}
+  </a>
+  <nav aria-label="Sections">
+    {MENU.map(({ id, texte }) => (
+      <a href={`#${id}`}>{texte}</a>
+    ))}
+  </nav>
+  <a id="voir-cv" href="#profil">
+    Voir le CV
+  </a>
+</header>

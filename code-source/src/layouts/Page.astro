@@ -1,0 +1,35 @@
+---
+/**
+ * Structure HTML commune : balises <head>, styles et script du site.
+ */
+import '../styles/index.css';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** Résumé du contenu, comparé à contenu.json par scripts/contenu.js. */
+  empreinte: string;
+}
+const { titre, description, empreinte } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#020817" />
+    <link rel="icon" href="icone.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Page ouverte par double-clic : le navigateur bloque alors les scripts du site.
+      // On affiche au moins les textes. Voir README.md pour l'aperçu complet.
+      if (location.protocol === 'file:') document.documentElement.classList.add('sans3d');
+    </script>
+  </head>
+  <body data-empreinte={empreinte}>
+    <slot />
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+/* Rassemble les styles. L'ordre compte : du plus général au plus précis. */
+@import '@fontsource-variable/saira/wdth.css';
+@import './variables.css';
+@import './base.css';
+@import './en-tete.css';
+@import './animation.css';
+@import './etapes.css';
+@import './sections.css';
+@import './experiences.css';
+@import './projets.css';
+@import './facon.css';
+@import './competences.css';
+@import './engagements.css';
+@import './contact.css';
+@import './page-projet.css';

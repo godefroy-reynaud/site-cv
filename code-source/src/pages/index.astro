@@ -1,0 +1,29 @@
+---
+/**
+ * La page du site. Ses textes viennent de public/contenu.json, le même fichier
+ * que lit le site en ligne.
+ */
+import fs from 'node:fs';
+import Animation from '../components/Animation.astro';
+import EnTete from '../components/EnTete.astro';
+import Page from '../layouts/Page.astro';
+import { afficherSections, calculerEmpreinte } from '../rendu/index.js';
+
+const contenu = JSON.parse(fs.readFileSync('public/contenu.json', 'utf8'));
+const { nom, titre, accroche } = contenu.profil;
+---
+
+<Page
+  titre={nom}
+  description={`${nom}, ${titre}. ${accroche}.`}
+  empreinte={calculerEmpreinte(contenu)}
+>
+  <canvas id="fond" aria-hidden="true"></canvas>
+  <EnTete nom={nom} />
+  <main>
+    <Animation contenu={contenu} />
+    <div id="suite" set:html={afficherSections(contenu)} />
+    <div id="fiche"></div>
+  </main>
+  <footer>Site statique réalisé avec Astro, Three.js et GSAP. Sans cookie ni traceur.</footer>
+</Page>
