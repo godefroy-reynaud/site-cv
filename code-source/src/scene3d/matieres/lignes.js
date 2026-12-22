@@ -4,6 +4,7 @@
  */
 import * as THREE from 'three';
 import aimant from '../shaders/aimant.glsl?raw';
+import deplacement from '../shaders/deplacement.glsl?raw';
 import vertexShader from '../shaders/ligne.vert.glsl?raw';
 import fragmentShader from '../shaders/ligne.frag.glsl?raw';
 import { CYAN, GLACE, ORANGE } from './couleurs.js';
@@ -15,6 +16,7 @@ import { CYAN, GLACE, ORANGE } from './couleurs.js';
  * @property {THREE.Vector3} b fin
  * @property {THREE.Vector3} [a2] début dans le réseau de neurones (option morph)
  * @property {THREE.Vector3} [b2] fin dans le réseau de neurones (option morph)
+ * @property {[number, number]} [lien] numéros des neurones reliés (option morph)
  * @property {number} [ta] avancement le long de la ligne au début (0 à 1)
  * @property {number} [tb] avancement le long de la ligne à la fin (0 à 1)
  * @property {number} [ra] retard du début dans la transformation (option morph)
@@ -49,6 +51,7 @@ function creerGeometrie(segments, morph) {
   if (morph) {
     ajouter('aA2', 3, (s) => s.a2.toArray());
     ajouter('aB2', 3, (s) => s.b2.toArray());
+    ajouter('aLien', 2, (s) => s.lien);
   }
   return geometrie;
 }
@@ -86,7 +89,7 @@ export function creerLignes(
       uTete: { value: 1 },
       uOrange: { value: ORANGE },
     },
-    vertexShader: aimant + vertexShader,
+    vertexShader: aimant + deplacement + vertexShader,
     fragmentShader: fragmentShader.replace('// {{EFFET}}', effet),
   });
   const lignes = new THREE.Mesh(creerGeometrie(segments, morph), matiere);

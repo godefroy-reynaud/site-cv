@@ -5,13 +5,15 @@ attribute vec4 aT;
 attribute vec2 aR;
 #ifdef MORPH
 attribute vec3 aA2, aB2;
+attribute vec2 aLien;
 #endif
 uniform vec2 uEcran;
 uniform float uEpais, uMorph, uTime, uPixel;
 varying float vT, vG, vF, vC, vZ, vM;
-vec3 place(vec3 fin, vec3 deb, float r) {
+// ecart : déplacement du point dans le réseau, effacé quand l'avion se forme
+vec3 place(vec3 fin, vec3 deb, vec3 ecart, float r) {
   float m = smoothstep(r * 0.6, r * 0.6 + 0.4, uMorph);
-  vec3 p = mix(deb, fin, m);
+  vec3 p = mix(deb + ecart, fin, m);
   float t = sin(m * 3.14159);
   p.xy += vec2(-p.y, p.x) * t * 0.22;
   return p + (1.0 - m) * 0.35 * sin(uTime * 0.5 + deb.yzx * 0.7);
@@ -20,8 +22,8 @@ void main() {
   vec3 a = aA, b = aB;
   vM = 1.0;
 #ifdef MORPH
-  a = place(aA, aA2, aR.x);
-  b = place(aB, aB2, aR.y);
+  a = place(aA, aA2, lireDeplacement(aLien, aT.x), aR.x);
+  b = place(aB, aB2, lireDeplacement(aLien, aT.y), aR.y);
   vM = smoothstep(aR.x * 0.6, aR.x * 0.6 + 0.4, uMorph);
 #endif
   vec4 pa = modelViewMatrix * vec4(a, 1.0), pb = modelViewMatrix * vec4(b, 1.0);

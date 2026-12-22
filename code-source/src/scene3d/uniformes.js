@@ -16,6 +16,7 @@ export function creerUniformesPartages() {
     uFeu: { value: 0 }, // puissance des réacteurs, de 0 à 1
     uImpulsion: { value: 1 }, // intensité des impulsions lumineuses
     uAimant: { value: new THREE.Vector3() }, // souris (x, y) et force d'attraction
+    uDeplacements: { value: null }, // écart de chaque neurone à sa place (objets/reseau.js)
     uEcran: { value: new THREE.Vector2(1, 1) }, // taille de l'image, en pixels
     uPixel: { value: 1 }, // densité de l'écran
   };

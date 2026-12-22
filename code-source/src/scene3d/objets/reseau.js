@@ -15,10 +15,18 @@ import {
   vecteurAleatoire,
 } from './placements.js';
 import aimant from '../shaders/aimant.glsl?raw';
+import deplacement from '../shaders/deplacement.glsl?raw';
 import vertexShader from '../shaders/neurones.vert.glsl?raw';
 import fragmentShader from '../shaders/neurones.frag.glsl?raw';
 
 /** @typedef {import('./placements.js').Hasard} Hasard */
+
+/**
+ * Une connexion entre deux neurones.
+ * @typedef {object} Chemin
+ * @property {THREE.QuadraticBezierCurve3} courbe
+ * @property {[number, number]} lien numéros des deux neurones
+ */
 
 const POINTS_SUR_COQUE = 2300;
 const VOISINS_MAX = 3;
@@ -33,7 +41,7 @@ const SEGMENTS_PAR_CONNEXION = 10;
  * @param {(point: THREE.Vector3) => number} calculerRetard
  * @param {Hasard} hasard
  * @returns {{segments: import('../matieres/lignes.js').Segment[],
- *   chemins: THREE.QuadraticBezierCurve3[]}}
+ *   chemins: Chemin[]}}
  */
 function relierNeurones(neurones, surface, calculerRetard, hasard) {
   const segments = [];
@@ -52,8 +60,9 @@ function relierNeurones(neurones, surface, calculerRetard, hasard) {
         .add(autre)
         .multiplyScalar(0.5)
         .add(vecteurAleatoire(hasard).multiplyScalar(distance * 0.5));
-      const chemin = new THREE.QuadraticBezierCurve3(neurone, milieu, autre);
-      chemins.push(chemin);
+      const courbe = new THREE.QuadraticBezierCurve3(neurone, milieu, autre);
+      const lien = [i, j];
+      chemins.push({ courbe, lien });
 
       const arriveeA = surface[(i * 37) % surface.length];
       const arriveeB = trouverPointAMoyenneDistance(surface, arriveeA);
@@ -64,8 +73,9 @@ function relierNeurones(neurones, surface, calculerRetard, hasard) {
         const debut = k / SEGMENTS_PAR_CONNEXION;
         const fin = (k + 1) / SEGMENTS_PAR_CONNEXION;
         segments.push({
-          a2: chemin.getPoint(debut),
-          b2: chemin.getPoint(fin),
+          a2: courbe.getPoint(debut),
+          b2: courbe.getPoint(fin),
+          lien,
           a: arriveeA.clone().lerp(arriveeB, debut),
           b: arriveeA.clone().lerp(arriveeB, fin),
           ta: debut,
@@ -112,7 +122,7 @@ function relierPeau(surface, hasard) {
  * @param {object} donnees
  * @param {THREE.Vector3[]} donnees.neurones
  * @param {THREE.Vector3[]} donnees.surface
- * @param {THREE.QuadraticBezierCurve3[]} donnees.chemins
+ * @param {Chemin[]} donnees.chemins
  * @param {(point: THREE.Vector3) => number} donnees.calculerRetard
  * @param {object} partage uniformes communs à toute la scène
  * @param {Hasard} hasard
@@ -123,21 +133,26 @@ function creerPoints({ neurones, surface, chemins, calculerRetard }, partage, ha
   const arrivees = new Float32Array(total * 3);
   const departs = new Float32Array(total * 3);
   const infos = new Float32Array(total * 3); // taille, retard, graine
+  const liens = new Float32Array(total * 3); // deux neurones, place entre eux
 
   const semerSurUnChemin = () => {
-    const chemin = chemins[Math.floor(hasard() * chemins.length)];
-    const point = chemin.getPoint(hasard());
+    const { courbe, lien } = chemins[Math.floor(hasard() * chemins.length)];
+    const part = hasard();
     const decalage = vecteurAleatoire(hasard);
-    return point.add(decalage.multiplyScalar(hasard() < 0.6 ? 0.5 : 4));
+    const depart = courbe.getPoint(part).add(decalage.multiplyScalar(hasard() < 0.6 ? 0.5 : 4));
+    return { depart, lien: [...lien, part] };
   };
+
+  const placerNeurone = (numero) => ({ depart: neurones[numero], lien: [numero, numero, 0] });
 
   for (let i = 0; i < total; i++) {
     const estNeurone = i >= surface.length;
     const arrivee = surface[estNeurone ? (i * 53) % surface.length : i];
-    const depart = estNeurone ? neurones[i - surface.length] : semerSurUnChemin();
+    const { depart, lien } = estNeurone ? placerNeurone(i - surface.length) : semerSurUnChemin();
     const taille = estNeurone ? 1 : 0.16 + hasard() * 0.2;
     arrivee.toArray(arrivees, i * 3);
     depart.toArray(departs, i * 3);
+    liens.set(lien, i * 3);
     infos.set([taille, calculerRetard(arrivee), hasard()], i * 3);
   }
 
@@ -145,6 +160,7 @@ function creerPoints({ neurones, surface, chemins, calculerRetard }, partage, ha
   geometrie.setAttribute('position', new THREE.BufferAttribute(arrivees, 3));
   geometrie.setAttribute('aDeb', new THREE.BufferAttribute(departs, 3));
   geometrie.setAttribute('aInf', new THREE.BufferAttribute(infos, 3));
+  geometrie.setAttribute('aLien', new THREE.BufferAttribute(liens, 3));
   const matiere = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -155,7 +171,7 @@ function creerPoints({ neurones, surface, chemins, calculerRetard }, partage, ha
       uCoul: { value: CYAN },
       uGlace: { value: GLACE },
     },
-    vertexShader: aimant + vertexShader,
+    vertexShader: aimant + deplacement + vertexShader,
     fragmentShader,
   });
   const points = new THREE.Points(geometrie, matiere);
@@ -164,11 +180,24 @@ function creerPoints({ neurones, surface, chemins, calculerRetard }, partage, ha
 }
 
 /**
+ * Crée le tableau, lu par les shaders, qui contient l'écart de chaque neurone à sa place.
+ * @param {number} nombre de neurones
+ * @returns {THREE.DataTexture} quatre valeurs par neurone : x, y, z et une inutilisée
+ */
+function creerDeplacements(nombre) {
+  const valeurs = new Float32Array(nombre * 4);
+  const texture = new THREE.DataTexture(valeurs, nombre, 1, THREE.RGBAFormat, THREE.FloatType);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
  * Crée le réseau.
  * @param {{coque: THREE.BufferGeometry,
  *   lignesDeForce: import('../avion/lignes-de-force.js').LigneDeForce[]}} rafale
  * @param {object} partage uniformes communs à toute la scène
- * @returns {{groupe: THREE.Group, connexions: THREE.Mesh, peau: THREE.Mesh, points: THREE.Points}}
+ * @returns {{groupe: THREE.Group, connexions: THREE.Mesh, peau: THREE.Mesh, points: THREE.Points,
+ *   neurones: THREE.Vector3[], deplacements: THREE.DataTexture}}
  */
 export function creerReseau({ coque, lignesDeForce }, partage) {
   const hasard = creerHasard(7);
@@ -180,6 +209,9 @@ export function creerReseau({ coque, lignesDeForce }, partage) {
   // l'avant de l'avion se forme en premier
   const calculerRetard = (point) => Math.min(1, ((7 - point.z) / 15) * 0.6 + hasard() * 0.4);
 
+  const deplacements = creerDeplacements(neurones.length);
+  partage.uDeplacements.value = deplacements;
+
   const { segments, chemins } = relierNeurones(neurones, surface, calculerRetard, hasard);
   const connexions = creerLignes(segments, partage, { epaisseur: 1.25, morph: true });
   const peau = creerLignes(relierPeau(surface, hasard), partage, {
@@ -190,5 +222,5 @@ export function creerReseau({ coque, lignesDeForce }, partage) {
 
   const groupe = new THREE.Group();
   groupe.add(connexions, peau, points);
-  return { groupe, connexions, peau, points };
+  return { groupe, connexions, peau, points, neurones, deplacements };
 }
