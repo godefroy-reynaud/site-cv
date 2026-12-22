@@ -47,7 +47,7 @@ code-source/
     │   ├── scene.js         Assemble les objets et calcule chaque image
     │   ├── uniformes.js     Réglages communs envoyés à la carte graphique
     │   ├── textes.js        Textes posés sur l'animation
-    │   ├── aimant.js        Attraction des neurones par la souris
+    │   ├── aimant.js        Neurones attirés ou attrapés par la souris
     │   ├── post-traitement.js  Halo lumineux et couleurs finales
     │   ├── avion/           Cotes et modélisation du Rafale
     │   ├── objets/          Réseau, cadenas, bouclier, piste, ciel, traînée...
@@ -70,21 +70,22 @@ Navigateur     contenu.json ─→ scripts/contenu.js ─→ rendu/ ─→ page 
 
 Toute l'animation dépend d'un seul nombre, `t`, que le défilement fait passer de 0 à 10. Chaque image se calcule à partir de `t` : on peut donc défiler dans les deux sens. Le calcul se fait sur l'ordinateur du visiteur, jamais sur le serveur.
 
+Seule exception : sur la première page, les neurones réagissent à la souris. `aimant.js` relie chacun à sa place par un ressort, avec une vitesse et une portée qui lui sont propres. La souris attire ceux qui sont assez proches, et un clic maintenu permet d'en déplacer un. `shaders/deplacement.glsl` fait suivre les connexions. Au doigt, cet effet est désactivé pour laisser la page défiler.
+
 ## Où modifier quoi
 
-| Besoin                                    | Fichier                            |
-| ----------------------------------------- | ---------------------------------- |
-| Un texte, une date, une image du CV       | `contenu.json`, avec l'éditeur     |
-| L'ordre des sections                      | `src/rendu/index.js`               |
-| Le contenu d'une section                  | `src/rendu/sections/`              |
-| Le menu                                   | `src/components/EnTete.astro`      |
-| Les phrases affichées pendant l'animation | `src/components/Animation.astro`   |
-| Les couleurs de la page                   | `src/styles/variables.css`         |
-| Les couleurs de la scène 3D               | `src/scene3d/matieres/couleurs.js` |
-| Le rythme, la caméra ou le trajet         | `src/scene3d/scenario.js`          |
-| La forme de l'avion                       | `src/scene3d/avion/cotes.js`       |
-| La force ou la portée de l'attraction     | `src/scene3d/shaders/aimant.glsl`  |
-| La souplesse de l'attraction              | `src/scene3d/aimant.js`            |
+| Besoin                                                         | Fichier                            |
+| -------------------------------------------------------------- | ---------------------------------- |
+| Un texte, une date, une image du CV                            | `contenu.json`, avec l'éditeur     |
+| L'ordre des sections                                           | `src/rendu/index.js`               |
+| Le contenu d'une section                                       | `src/rendu/sections/`              |
+| Le menu                                                        | `src/components/EnTete.astro`      |
+| Les phrases affichées pendant l'animation                      | `src/components/Animation.astro`   |
+| Les couleurs de la page                                        | `src/styles/variables.css`         |
+| Les couleurs de la scène 3D                                    | `src/scene3d/matieres/couleurs.js` |
+| Le rythme, la caméra ou le trajet                              | `src/scene3d/scenario.js`          |
+| La forme de l'avion                                            | `src/scene3d/avion/cotes.js`       |
+| La force, la portée ou la vitesse de l'attraction des neurones | `src/scene3d/aimant.js`            |
 
 `public/contenu.json` et `public/images/` sont les versions de référence : ne pas les modifier directement sur l'hébergement, la mise en ligne suivante écraserait ces changements.
 
