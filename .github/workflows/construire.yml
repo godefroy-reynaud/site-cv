@@ -1,0 +1,34 @@
+name: Construire le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code-source
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Installer les bibliothèques
+        run: npm ci
+
+      - name: Construire le site
+        run: npm run build
+      - name: Garder le dossier à envoyer
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-ovh
+          path: code-source/dist
+          if-no-files-found: error
