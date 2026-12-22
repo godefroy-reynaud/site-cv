@@ -1,0 +1,18 @@
+/* Couleurs et dimensions partagées par tous les styles. */
+
+:root {
+  color-scheme: dark;
+  --fond-page: #020817;
+  --fond-panneau: #061226;
+  --fond-champ: #0b1b35;
+  --fond-actif: #12294a;
+  --bordure: #24405f;
+  --bordure-champ: #557795;
+  --texte: #e4f6ff;
+  --texte-discret: #a3c4d8;
+  --texte-sur-clair: #04122a;
+  --accent: #5fd0ff;
+  --erreur: #ff9d94;
+  --alerte: #ffd98a;
+  --hauteur-barre: 59px;
+}

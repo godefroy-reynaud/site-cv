@@ -1,0 +1,213 @@
+/* Emplacement des grandes zones : barre du haut, écran d'ouverture, atelier en trois colonnes. */
+
+/* Barre du haut */
+
+#barre {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--bordure);
+  background: var(--fond-page);
+}
+
+#barre h1 {
+  font-size: 18px;
+}
+
+[role='tablist'] {
+  display: flex;
+  gap: 4px;
+}
+
+[role='tab'] {
+  border-color: transparent;
+  color: var(--texte-discret);
+}
+
+[role='tab'][aria-selected='true'] {
+  background: var(--fond-champ);
+  color: var(--texte);
+}
+
+#etat {
+  margin-left: auto;
+  color: var(--texte-discret);
+  font-size: 15px;
+}
+
+#etat.modifie {
+  color: var(--alerte);
+}
+
+/* Écran d'ouverture */
+
+#ouverture {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  max-width: 700px;
+  margin: 9vh auto;
+  padding: 0 24px;
+}
+
+#ouverture h2 {
+  font-size: 32px;
+}
+
+#ouverture .principal {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 18px;
+}
+
+/* Atelier : rubriques, liste, fiche */
+
+#atelier {
+  display: grid;
+  grid-template-columns: 210px 310px minmax(0, 1fr);
+  align-items: start;
+}
+
+#atelier.sans-liste {
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+
+#rubriques,
+#liste {
+  position: sticky;
+  top: var(--hauteur-barre);
+  max-height: calc(100vh - var(--hauteur-barre));
+  padding: 20px 12px;
+  overflow: auto;
+}
+
+#rubriques button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border-color: transparent;
+  text-align: left;
+}
+
+#rubriques button[aria-current='true'] {
+  background: var(--fond-champ);
+}
+
+#rubriques span {
+  color: var(--texte-discret);
+}
+
+#liste {
+  min-height: calc(100vh - var(--hauteur-barre));
+  background: var(--fond-panneau);
+}
+
+#liste ol {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+#liste li {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+#liste li.choisi {
+  background: var(--fond-actif);
+}
+
+/* Trait qui montre où l'élément glissé va se poser */
+#liste li.cible {
+  box-shadow: 0 -2px 0 var(--accent);
+}
+
+#liste .titre {
+  flex: 1;
+  padding: 9px 10px;
+  border: 0;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#liste small {
+  display: block;
+  color: var(--texte-discret);
+  font-size: 14px;
+}
+
+#liste small.a-la-une {
+  color: var(--accent);
+}
+
+#liste .icone {
+  width: 30px;
+  border: 0;
+}
+
+#liste p {
+  padding: 0 10px 14px;
+  color: var(--texte-discret);
+  font-size: 15px;
+}
+
+#liste p.alerte {
+  color: var(--alerte);
+}
+
+#fiche {
+  max-width: 860px;
+  padding: 26px 32px 120px;
+}
+
+#fiche > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+#fiche > header h2 {
+  flex: 1 1 260px;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+/* Écran étroit : les trois zones s'empilent */
+
+@media (max-width: 1050px) {
+  #atelier,
+  #atelier.sans-liste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #rubriques,
+  #liste {
+    position: static;
+    min-height: 0;
+    max-height: none;
+  }
+
+  #rubriques {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  #rubriques button {
+    width: auto;
+  }
+
+  #fiche {
+    padding: 22px 16px 110px;
+  }
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Éditeur de contenu du CV</title>
+
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/disposition.css" />
+    <link rel="stylesheet" href="css/formulaire.css" />
+    <link rel="stylesheet" href="css/messages.css" />
+    <link rel="stylesheet" href="css/tutoriel.css" />
+
+    <!--
+    Scripts classiques et non modules ES : les navigateurs bloquent les modules
+    quand une page est ouverte par double-clic (file://).
+    L'ordre compte : chaque fichier utilise ceux qui le précèdent. Voir README.md.
+  -->
+    <script defer src="js/configuration.js"></script>
+    <script defer src="js/exemple.js"></script>
+    <script defer src="js/outils.js"></script>
+    <script defer src="js/adresse-email.js"></script>
+    <script defer src="js/contenu.js"></script>
+    <script defer src="js/validation.js"></script>
+    <script defer src="js/etat.js"></script>
+    <script defer src="js/images.js"></script>
+    <script defer src="js/zip.js"></script>
+    <script defer src="js/messages.js"></script>
+    <script defer src="js/champs-communs.js"></script>
+    <script defer src="js/champs-simples.js"></script>
+    <script defer src="js/champs-dates.js"></script>
+    <script defer src="js/champs-listes.js"></script>
+    <script defer src="js/champs-images.js"></script>
+    <script defer src="js/champs.js"></script>
+    <script defer src="js/actions.js"></script>
+    <script defer src="js/fiche.js"></script>
+    <script defer src="js/liste.js"></script>
+    <script defer src="js/affichage.js"></script>
+    <script defer src="js/enregistrement.js"></script>
+    <script defer src="js/principal.js"></script>
+  </head>
+  <body>
+    <!-- Barre du haut -->
+    <header id="barre">
+      <h1>Éditeur de contenu du CV</h1>
+      <div role="tablist" aria-label="Vue">
+        <button role="tab" id="onglet-contenu" aria-controls="contenu" aria-selected="true">
+          Contenu
+        </button>
+        <button role="tab" id="onglet-tutoriel" aria-controls="tutoriel" aria-selected="false">
+          Tutoriel
+        </button>
+      </div>
+      <span id="etat" role="status"></span>
+      <button id="enregistrer" class="principal" hidden>Enregistrer</button>
+    </header>
+
+    <!-- Onglet « Contenu » -->
+    <main id="contenu" role="tabpanel" aria-labelledby="onglet-contenu">
+      <section id="ouverture">
+        <h2>Ouvrir le contenu du CV</h2>
+        <p>
+          Sélectionner le fichier <code>contenu.json</code>, ou le glisser dans cette page. Le
+          fichier d'origine n'est pas modifié : l'enregistrement en télécharge une nouvelle version.
+        </p>
+        <p id="erreur-ouverture" class="erreur" role="alert" hidden></p>
+        <button id="ouvrir" class="principal">Ouvrir contenu.json</button>
+        <button id="ouvrir-exemple" class="lien">Essayer avec un exemple</button>
+        <input type="file" id="fichier-contenu" accept=".json,application/json" hidden />
+      </section>
+
+      <!-- Rempli par js/affichage.js, js/liste.js et js/fiche.js -->
+      <section id="atelier" hidden>
+        <nav id="rubriques" aria-label="Rubriques"></nav>
+        <div id="liste"></div>
+        <div id="fiche"></div>
+      </section>
+    </main>
+
+    <!-- Onglet « Tutoriel » -->
+    <article id="tutoriel" role="tabpanel" aria-labelledby="onglet-tutoriel" hidden>
+      <h2>Mettre à jour le contenu du CV</h2>
+      <p>
+        Tous les textes du site se trouvent dans un seul fichier, <code>contenu.json</code>. Sa
+        version de référence est celle du dépôt Git, dans <code>code-source/public</code>. Les
+        images sont dans le dossier <code>images</code>, à côté.
+      </p>
+
+      <h3>1. Récupérer la dernière version</h3>
+      <ol>
+        <li>Ouvrir un terminal dans le dossier du dépôt.</li>
+        <li>Exécuter <code>git pull</code> pour recevoir les changements présents sur GitHub.</li>
+      </ol>
+      <p>
+        Partir du fichier du dépôt garantit de modifier la version la plus récente. Le fichier en
+        ligne ne doit pas être modifié directement : la mise en ligne suivante l'écraserait.
+      </p>
+
+      <h3>2. Modifier le contenu</h3>
+      <ol>
+        <li>
+          Ouvrir <code>editeur.html</code> par un double-clic, puis sélectionner
+          <code>code-source/public/contenu.json</code>.
+        </li>
+        <li>Choisir une rubrique à gauche, puis un élément dans la liste.</li>
+      </ol>
+      <ul>
+        <li>
+          <strong>Ajouter ou supprimer :</strong> le bouton d'ajout est sous la liste, celui de
+          suppression en haut de la fiche. Une suppression peut être annulée juste après.
+        </li>
+        <li>
+          <strong>Changer l'ordre :</strong> utiliser les flèches ou faire glisser un élément. Le
+          site suit l'ordre de la liste.
+        </li>
+        <li>
+          <strong>Mettre à la une :</strong> une expérience à la une apparaît dans la traînée de
+          l'avion, qui en montre quatre au maximum.
+        </li>
+        <li>
+          <strong>Relier un projet :</strong> le projet doit exister dans la rubrique « Projets »
+          avant d'être choisi dans une expérience.
+        </li>
+      </ul>
+
+      <h3>3. Gérer les images</h3>
+      <ul>
+        <li>
+          Glisser les photos dans la zone « Images » d'une fiche, ou utiliser le bouton « Ajouter
+          des images ».
+        </li>
+        <li>
+          Les photos sont converties en WebP et réduites à 1920 pixels. Leurs métadonnées, comme le
+          lieu de prise de vue, sont retirées. Les fichiers d'origine ne changent pas.
+        </li>
+        <li>La première image est l'image principale.</li>
+        <li>La description est lue par les lecteurs d'écran et les moteurs de recherche.</li>
+        <li>
+          Les images déjà présentes sont affichées par leur nom, sans aperçu, car seul
+          <code>contenu.json</code> est ouvert.
+        </li>
+      </ul>
+
+      <h3>4. Enregistrer</h3>
+      <ol>
+        <li>
+          Cliquer sur « Enregistrer » ou appuyer sur Ctrl + S. Une information manquante ou
+          incorrecte est signalée avant le téléchargement.
+        </li>
+        <li>Sans nouvelle image, le navigateur télécharge <code>contenu.json</code>.</li>
+        <li>
+          Avec de nouvelles images, il télécharge <code>contenu-et-images.zip</code>. Extraire cette
+          archive : elle contient <code>contenu.json</code> et le dossier <code>images</code>.
+        </li>
+      </ol>
+      <p>
+        Si un fichier du même nom existe déjà dans les téléchargements, le navigateur ajoute un
+        numéro, par exemple <code>contenu (1).json</code>. Le renommer en
+        <code>contenu.json</code> avant de continuer.
+      </p>
+
+      <h3>5. Enregistrer dans Git</h3>
+      <ol>
+        <li>
+          Remplacer <code>code-source/public/contenu.json</code> par le fichier téléchargé, et
+          placer les nouvelles images dans <code>code-source/public/images</code>.
+        </li>
+        <li>Exécuter <code>git diff</code> pour relire les changements.</li>
+        <li>Exécuter <code>git add code-source/public</code> pour les sélectionner.</li>
+        <li>
+          Exécuter <code>git commit -m "content: décrire le changement"</code> pour les enregistrer.
+        </li>
+        <li>Exécuter <code>git push</code> pour les envoyer sur GitHub.</li>
+      </ol>
+
+      <h3>6. Mettre en ligne</h3>
+      <ol>
+        <li>
+          Dans le dossier <code>code-source</code>, exécuter <code>npm run build</code>. Le site
+          complet est créé dans <code>code-source/dist</code>.
+        </li>
+        <li>
+          Ouvrir FileZilla et se connecter à l'hébergement OVH. L'ordinateur est à gauche, le
+          serveur à droite.
+        </li>
+        <li>À droite, ouvrir le dossier du CV. Il se trouve en général dans <code>www</code>.</li>
+        <li>
+          Envoyer le contenu de <code>dist</code>, de gauche à droite, en acceptant de remplacer les
+          fichiers existants.
+        </li>
+        <li>Ouvrir le site et appuyer sur Ctrl + F5 pour afficher la nouvelle version.</li>
+      </ol>
+      <p class="attention">
+        Vérifier que le dossier ouvert à droite est bien celui du CV. Les fichiers situés au-dessus
+        appartiennent au site WordPress et ne doivent pas être modifiés.
+      </p>
+
+      <h3>Dépannage</h3>
+      <dl>
+        <dt>Le site s'affiche mal après la mise en ligne</dt>
+        <dd>
+          Exécuter <code>git log --oneline</code> pour trouver le commit en cause, puis
+          <code>git revert</code> suivi de son identifiant. Ce nouveau commit annule le changement.
+          Exécuter ensuite <code>git push</code> et remettre le site en ligne.
+        </dd>
+        <dt>Une image ne s'affiche pas</dt>
+        <dd>
+          Vérifier qu'elle est présente dans <code>code-source/public/images</code>, avec exactement
+          le nom indiqué dans l'éditeur, majuscules comprises.
+        </dd>
+        <dt>Une photo est refusée</dt>
+        <dd>
+          Les photos d'iPhone au format .heic ne sont en général pas lues par les navigateurs. Les
+          exporter en .jpg.
+        </dd>
+        <dt>Les identifiants FileZilla sont perdus</dt>
+        <dd>
+          Dans l'espace client OVH, ouvrir Web Cloud, Hébergements web, l'hébergement concerné, puis
+          l'onglet FTP-SSH. L'hôte, l'utilisateur et le port y figurent. Le mot de passe n'est pas
+          affiché, mais il peut être changé.
+        </dd>
+        <dt>La page a été fermée sans enregistrer</dt>
+        <dd>Les modifications sont perdues. Le fichier d'origine est intact.</dd>
+      </dl>
+    </article>
+
+    <!-- Messages, remplis par js/messages.js -->
+    <dialog id="fenetre" aria-labelledby="fenetre-titre"></dialog>
+    <div id="annonce" role="status" hidden></div>
+  </body>
+</html>

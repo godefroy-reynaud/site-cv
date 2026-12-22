@@ -1,0 +1,106 @@
+/* Typographie, boutons et éléments communs à toute la page. */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--fond-page);
+  color: var(--texte);
+  font:
+    16px/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+code {
+  color: #c9ecff;
+  font:
+    0.94em Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Boutons */
+
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--bordure-champ);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--fond-actif);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.principal {
+  border-color: var(--texte);
+  background: var(--texte);
+  color: var(--texte-sur-clair);
+  font-weight: 600;
+}
+
+button.principal:hover:not(:disabled) {
+  background: #fff;
+}
+
+button.icone {
+  flex: none;
+  width: 38px;
+  padding: 0;
+}
+
+button.lien {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+}
+
+button.lien:hover {
+  background: none;
+  color: #fff;
+}

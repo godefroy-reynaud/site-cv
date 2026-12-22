@@ -1,0 +1,45 @@
+/* Mise en page de l'onglet « Tutoriel ». */
+
+#tutoriel {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px 24px 100px;
+}
+
+#tutoriel h2 {
+  font-size: 30px;
+}
+
+#tutoriel h3 {
+  margin: 38px 0 10px;
+  font-size: 21px;
+}
+
+#tutoriel p,
+#tutoriel li {
+  max-width: 70ch;
+  margin-top: 9px;
+}
+
+#tutoriel ol,
+#tutoriel ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+#tutoriel dt {
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+#tutoriel dd {
+  max-width: 70ch;
+  margin: 3px 0 0;
+}
+
+#tutoriel .attention {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--alerte);
+  border-radius: 4px;
+}

@@ -1,0 +1,173 @@
+/* Champs de la fiche : textes, dates, listes de lignes et images. */
+
+.champ {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.etiquette {
+  display: block;
+  margin-bottom: 5px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.aide {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--texte-discret);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+input:not([type='checkbox']),
+textarea,
+select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--bordure-champ);
+  border-radius: 4px;
+  background: var(--fond-champ);
+}
+
+textarea {
+  display: block;
+  min-height: 92px;
+  resize: vertical;
+  field-sizing: content;
+}
+
+input.invalide,
+textarea.invalide,
+select.invalide {
+  border-color: var(--erreur) !important;
+}
+
+.message-erreur {
+  margin-top: 5px;
+  color: var(--erreur);
+  font-size: 15px;
+}
+
+/* Case à cocher */
+
+.case {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+
+.case input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.case strong {
+  font-weight: 600;
+}
+
+/* Dates : mois, année, « en cours » */
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dates select {
+  width: 185px;
+}
+
+.dates input:not([type='checkbox']) {
+  width: 100px;
+}
+
+.dates .case {
+  margin-left: 8px;
+}
+
+/* Listes de lignes et de liens */
+
+.ligne {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ligne input,
+.ligne textarea {
+  flex: 1;
+  min-height: 40px;
+}
+
+/* Images */
+
+.images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.images figure {
+  margin: 0;
+  padding: 10px;
+  border-radius: 4px;
+  background: var(--fond-panneau);
+}
+
+.vignette {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #000;
+  color: var(--texte-discret);
+  font-size: 14px;
+  text-align: center;
+  object-fit: contain;
+}
+
+.images label {
+  display: block;
+  margin-top: 9px;
+  font-size: 15px;
+}
+
+.outils-image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.outils-image span {
+  flex: 1 0 100%;
+  min-height: 1.5em;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.depot {
+  padding: 20px;
+  border: 1px dashed var(--bordure-champ);
+  border-radius: 4px;
+}
+
+.depot.survol {
+  border-color: var(--accent);
+  background: var(--fond-actif);
+}
+
+.depot p {
+  margin-top: 8px;
+  color: var(--texte-discret);
+  font-size: 15px;
+}
