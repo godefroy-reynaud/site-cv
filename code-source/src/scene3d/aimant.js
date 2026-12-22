@@ -3,6 +3,7 @@
  * souris est attiré vers elle. Un ressort relie chaque neurone à sa place ; il
  * a son propre caractère, donc sa propre vitesse. Les déplacements calculés ici
  * sont lus par shaders/deplacement.glsl, qui fait suivre les connexions.
+ * Un clic maintenu attrape un neurone ; relâché, il revient à sa place.
  */
 import * as THREE from 'three';
 import { creerHasard } from './outils/hasard.js';
@@ -15,6 +16,15 @@ const ATTIRANCE = [0.55, 1]; // part du chemin parcourue tout près de la souris
 const DISTANCE_ARRET = [0.03, 0.13]; // il s'arrête avant la souris, pour éviter les amas
 const RAIDEUR = [5, 60]; // plus c'est grand, plus il réagit vite
 const REBOND = [0.45, 0.8]; // 1 : aucun rebond ; plus c'est petit, plus il oscille
+
+/** Distance à laquelle la souris peut attraper un neurone, en demi-hauteurs d'écran. */
+const RAYON_PRISE = 0.06;
+
+/** Ressort du neurone attrapé : très raide et sans rebond, il colle à la souris. */
+const RESSORT_TENU = { raideur: 500, amortissement: 2 * Math.sqrt(500) };
+
+/** Visibilité du réseau sous laquelle on ne peut plus attraper de neurone. */
+const VISIBILITE_PRISE = 0.5;
 
 /** Sous cette vitesse et cet écart, en mètres, un neurone est considéré immobile. */
 const REPOS = 0.0005;
@@ -70,11 +80,14 @@ function estNul(vecteur) {
  * @param {THREE.DataTexture} reseau.deplacements reçoit l'écart de chaque neurone
  * @param {THREE.Group} reseau.groupe
  * @returns {{deplacer: (x: number, y: number) => void, relacher: () => void,
+ *   saisir: () => boolean, lacher: () => void, lirePrise: () => ('tenu' | 'proche' | null),
  *   animer: (temps: number, visibilite: number, camera: THREE.PerspectiveCamera) => void}}
  */
 export function creerAimant({ neurones: places, deplacements, groupe }) {
   const neurones = creerNeurones(places);
   const souris = { x: 0, y: 0, presente: false };
+  let proche = null; // neurone que la souris peut attraper
+  let tenu = null; // neurone attrapé
   let tempsPrecedent = 0;
 
   // objets réutilisés à chaque image, pour ne pas solliciter la mémoire
@@ -82,38 +95,66 @@ export function creerAimant({ neurones: places, deplacements, groupe }) {
   const versReseau = new THREE.Matrix3();
   const position = new THREE.Vector3();
   const cible = new THREE.Vector3();
+  const versSouris = { x: 0, y: 0, distance: 0, echelle: 0 };
 
   /**
-   * Place d'un neurone vue par la caméra, avec le flottement du réseau
-   * (le même calcul que dans shaders/neurones.vert.glsl).
+   * Mesure à l'écran le chemin d'un neurone à la souris, dans versSouris. Le
+   * flottement du réseau est le même que dans shaders/neurones.vert.glsl.
+   * @param {Neurone} neurone
+   * @param {number} temps
+   * @param {THREE.PerspectiveCamera} camera
+   * @param {boolean} [deplace] vrai pour partir de sa position actuelle, et non de sa place
+   * @returns {boolean} faux si le neurone est derrière la caméra
    */
-  function placerDevantCamera({ place: { x, y, z } }, temps) {
+  function mesurer({ place: { x, y, z }, ecart }, temps, camera, deplace = false) {
     const flotter = (valeur) => 0.35 * Math.sin(temps * 0.5 + valeur * 0.7);
-    return position.set(x + flotter(y), y + flotter(z), z + flotter(x)).applyMatrix4(versCamera);
+    position.set(x + flotter(y), y + flotter(z), z + flotter(x));
+    if (deplace) position.add(ecart);
+    position.applyMatrix4(versCamera);
+    if (position.z > -camera.near) return false;
+
+    // mètres par demi-hauteur d'écran, à la profondeur du neurone
+    const echelle = -position.z / camera.projectionMatrix.elements[5];
+    versSouris.echelle = echelle;
+    versSouris.x = souris.x * camera.aspect - position.x / echelle;
+    versSouris.y = souris.y - position.y / echelle;
+    versSouris.distance = Math.hypot(versSouris.x, versSouris.y);
+    return true;
+  }
+
+  /** Cherche le neurone le plus proche de la souris, s'il est à portée de clic. */
+  function chercherProche(temps, camera) {
+    let meilleur = null;
+    let distanceMin = RAYON_PRISE;
+    for (const neurone of neurones) {
+      if (!mesurer(neurone, temps, camera, true) || versSouris.distance >= distanceMin) continue;
+      meilleur = neurone;
+      distanceMin = versSouris.distance;
+    }
+    return meilleur;
   }
 
   /** Calcule où la souris attire un neurone, sous forme d'écart à sa place. */
   function viser(neurone, temps, visibilite, camera) {
     cible.set(0, 0, 0);
-    if (!souris.presente || visibilite === 0) return;
-    const vue = placerDevantCamera(neurone, temps);
-    if (vue.z > -camera.near) return; // derrière la caméra
+    if (tenu && neurone !== tenu) return; // les autres laissent la place au neurone attrapé
+    if (!souris.presente || visibilite === 0 || !mesurer(neurone, temps, camera)) return;
 
-    // distance entre la souris et le neurone, à la profondeur de celui-ci
-    const echelle = -vue.z / camera.projectionMatrix.elements[5]; // mètres par demi-hauteur
-    const x = souris.x * camera.aspect - vue.x / echelle;
-    const y = souris.y - vue.y / echelle;
-    const distance = Math.hypot(x, y);
-    if (distance >= neurone.portee || distance <= neurone.arret) return;
-
-    const proximite = 1 - (distance / neurone.portee) ** 2;
-    const chemin = (distance - neurone.arret) * proximite * neurone.attirance * visibilite;
-    cible.set(x, y, 0).multiplyScalar((chemin / distance) * echelle);
+    const { x, y, distance, echelle } = versSouris;
+    let part = 1; // part du chemin à parcourir
+    if (neurone !== tenu) {
+      if (distance >= neurone.portee || distance <= neurone.arret) return;
+      const proximite = 1 - (distance / neurone.portee) ** 2;
+      part = (1 - neurone.arret / distance) * proximite * neurone.attirance * visibilite;
+    }
+    cible.set(x, y, 0).multiplyScalar(part * echelle);
     cible.applyMatrix3(versReseau);
   }
 
   /** Fait avancer le ressort d'un neurone vers sa cible. */
-  function tirer({ ecart, vitesse, raideur, amortissement }, duree) {
+  function tirer(neurone, duree) {
+    const { ecart, vitesse } = neurone;
+    const { raideur, amortissement } = neurone === tenu ? RESSORT_TENU : neurone;
     vitesse.addScaledVector(cible.sub(ecart), raideur * duree);
     vitesse.divideScalar(1 + amortissement * duree);
     ecart.addScaledVector(vitesse, duree);
@@ -128,6 +169,27 @@ export function creerAimant({ neurones: places, deplacements, groupe }) {
     /** La souris a quitté la page : les neurones reprennent leur place. */
     relacher() {
       souris.presente = false;
+      proche = null;
+    },
+
+    /**
+     * Attrape le neurone proche de la souris : il la suit jusqu'à lacher().
+     * @returns {boolean} faux s'il n'y a aucun neurone à portée
+     */
+    saisir() {
+      tenu = proche;
+      return tenu !== null;
+    },
+
+    /** Lâche le neurone attrapé : son ressort le ramène à sa place. */
+    lacher() {
+      tenu = null;
+    },
+
+    /** @returns {'tenu' | 'proche' | null} ce que la souris tient ou peut attraper */
+    lirePrise() {
+      if (tenu) return 'tenu';
+      return proche ? 'proche' : null;
     },
 
     /**
@@ -142,6 +204,10 @@ export function creerAimant({ neurones: places, deplacements, groupe }) {
       groupe.updateWorldMatrix(true, false);
       versCamera.multiplyMatrices(camera.matrixWorldInverse, groupe.matrixWorld);
       versReseau.setFromMatrix4(versCamera).invert();
+
+      const attrapable = souris.presente && visibilite > VISIBILITE_PRISE;
+      if (!attrapable) tenu = null;
+      proche = attrapable ? chercherProche(temps, camera) : null;
 
       let enMouvement = false;
       neurones.forEach((neurone, i) => {

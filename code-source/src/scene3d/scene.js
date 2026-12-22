@@ -254,6 +254,15 @@ export function creerScene(canvas, { calme = false } = {}) {
       aimant.relacher();
     },
 
+    /** Attrape le neurone proche de la souris. Renvoie faux s'il n'y en a pas. */
+    saisirNeurone: aimant.saisir,
+
+    /** Lâche le neurone attrapé, qui revient à sa place. */
+    lacherNeurone: aimant.lacher,
+
+    /** @returns {'tenu' | 'proche' | null} neurone attrapé, ou à portée de clic */
+    lirePrise: aimant.lirePrise,
+
     /**
      * Position à l'écran d'un point de la traînée.
      * @param {number} u place sur la traînée, de 0 à 1

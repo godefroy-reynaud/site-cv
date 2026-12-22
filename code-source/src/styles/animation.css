@@ -12,6 +12,15 @@
   overflow: hidden;
 }
 
+/* Un neurone est à portée de clic, puis attrapé (voir scene3d/animation.js) */
+#cadre.neurone-proche {
+  cursor: grab;
+}
+
+#cadre.neurone-tenu {
+  cursor: grabbing;
+}
+
 #scene {
   position: absolute;
   inset: 0;

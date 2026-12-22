@@ -41,18 +41,50 @@ function surveillerFluidite(reduireQualite) {
 }
 
 /**
- * Transmet les mouvements de la souris à la scène. Au doigt, il n'y a pas de
- * survol : on ignore les écrans tactiles.
+ * Transmet la souris à la scène : ses mouvements attirent les neurones, un clic
+ * maintenu en attrape un. Au doigt, il n'y a pas de survol et glisser fait
+ * défiler la page : on ignore les écrans tactiles.
  * @param {ReturnType<typeof creerScene>} scene
+ * @returns {() => void} met à jour le curseur, à appeler à chaque image
  */
 function suivreSouris(scene) {
+  const cadre = document.querySelector('#cadre');
+  const estDansLaPage = ({ clientX: x, clientY: y }) =>
+    x >= 0 && y >= 0 && x < innerWidth && y < innerHeight;
+
   addEventListener('pointermove', (evenement) => {
     if (evenement.pointerType !== 'mouse') return;
     const x = (evenement.clientX / innerWidth) * 2 - 1;
     const y = 1 - (evenement.clientY / innerHeight) * 2;
     scene.suivreSouris(x, y);
   });
-  document.documentElement.addEventListener('pointerleave', () => scene.oublierSouris());
+  document.documentElement.addEventListener('pointerleave', () => {
+    // un neurone attrapé suit la souris même hors de la fenêtre
+    if (scene.lirePrise() !== 'tenu') scene.oublierSouris();
+  });
+
+  cadre.addEventListener('pointerdown', (evenement) => {
+    const estClicGauche = evenement.pointerType === 'mouse' && evenement.button === 0;
+    if (estClicGauche && !evenement.target.closest('a, button')) scene.saisirNeurone();
+  });
+  cadre.addEventListener('mousedown', (evenement) => {
+    // déplacer un neurone ne doit pas sélectionner le texte
+    if (scene.lirePrise() === 'tenu') evenement.preventDefault();
+  });
+  addEventListener('pointerup', (evenement) => {
+    if (scene.lirePrise() !== 'tenu') return;
+    scene.lacherNeurone();
+    if (!estDansLaPage(evenement)) scene.oublierSouris();
+  });
+  for (const interruption of ['pointercancel', 'blur']) {
+    addEventListener(interruption, scene.lacherNeurone);
+  }
+
+  return () => {
+    const prise = scene.lirePrise();
+    cadre.classList.toggle('neurone-proche', prise === 'proche');
+    cadre.classList.toggle('neurone-tenu', prise === 'tenu');
+  };
 }
 
 /**
@@ -76,13 +108,15 @@ export function demarrerAnimation({ calme }) {
   }
 
   const textes = creerTextes();
+  // la scène est figée si le visiteur a demandé moins d'animations
+  const actualiserCurseur = calme ? () => {} : suivreSouris(scene);
   const afficher = (t, temps) => {
     scene.dessiner(t, temps);
     textes.animer(t, scene);
+    actualiserCurseur();
   };
   scene.redimensionner();
   addEventListener('resize', scene.redimensionner);
-  suivreSouris(scene);
   racine.classList.add('pret');
 
   if (location.hash === '#essai') {
