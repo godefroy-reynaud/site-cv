@@ -1,0 +1,154 @@
+/* Animation : la scène 3D et les textes posés dessus. main.js pose trois classes sur <html> :
+   « pret » (scène chargée), « compact » (écran étroit) et « sans3d » (3D indisponible). */
+#piste {
+  height: 1000vh;
+}
+
+#cadre {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+
+.pret #scene {
+  opacity: 1;
+}
+
+#accueil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+#accueil p {
+  margin: 18px 0 0;
+  font-size: clamp(17px, 1.7vw, 24px);
+  text-shadow:
+    0 0 18px var(--nuit),
+    0 0 6px var(--nuit);
+}
+
+#accueil p + p {
+  margin-top: 2px;
+  color: var(--doux);
+}
+
+#indication {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  text-align: center;
+  color: var(--doux);
+  font-size: 16px;
+}
+
+#indication::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 38px;
+  margin: 10px auto 0;
+  background: linear-gradient(var(--cyan), transparent);
+}
+
+.legende {
+  position: absolute;
+  left: clamp(20px, 5vw, 84px);
+  bottom: clamp(36px, 9vh, 96px);
+  width: min(30%, 560px);
+  visibility: hidden;
+  text-shadow:
+    0 0 16px var(--nuit),
+    0 0 5px var(--nuit);
+}
+
+.legende p {
+  margin: 14px 0 0;
+  font-size: 18px;
+  max-width: 34ch;
+  color: var(--texte);
+}
+
+#instruments {
+  position: absolute;
+  left: clamp(20px, 5vw, 84px);
+  bottom: clamp(32px, 8vh, 84px);
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  visibility: hidden;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px var(--nuit);
+}
+
+#instruments dt {
+  color: var(--doux);
+  font-size: 15px;
+}
+
+#instruments dd {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 50px);
+  font-weight: 600;
+  line-height: 1.1;
+  min-width: 3.6ch;
+}
+
+#instruments small {
+  font-size: 0.42em;
+  font-weight: 400;
+  margin-left: 5px;
+  color: var(--doux);
+}
+
+/* Sur téléphone, les légendes prennent toute la largeur */
+@media (max-aspect-ratio: 85/100) {
+  .legende {
+    bottom: 40px;
+    width: calc(100% - 40px);
+  }
+}
+
+/* Sans 3D, les textes s'affichent normalement, l'un sous l'autre */
+.sans3d #piste {
+  height: auto;
+}
+.sans3d #cadre {
+  position: static;
+  height: auto;
+}
+.sans3d #accueil {
+  position: static;
+  min-height: 70vh;
+}
+.sans3d .legende {
+  position: static;
+  visibility: visible;
+  width: auto;
+  padding: 0 24px 32px;
+}
+.sans3d #indication,
+.sans3d #instruments {
+  display: none;
+}
+@media print {
+  #piste {
+    display: none;
+  }
+}

@@ -1,0 +1,60 @@
+---
+/**
+ * L'animation du haut de page : la scène 3D et les textes posés dessus.
+ * #piste est très haute : la parcourir fait avancer l'animation, pendant que
+ * #cadre reste fixé à l'écran.
+ */
+import { afficherAccueil, afficherEtapes } from '../rendu/index.js';
+
+interface Props {
+  contenu: Record<string, unknown>;
+}
+const { contenu } = Astro.props;
+
+/** debut et fin : instants du scénario (voir scene3d/scenario.js). */
+const LEGENDES = [
+  {
+    debut: 2.15,
+    fin: 3.75,
+    titre: 'Un réseau de neurones prend son envol.',
+    texte: 'J’ai conçu et déployé un système RAG 100 % local pendant mon stage R&D à l’ONERA.',
+  },
+  {
+    debut: 4.2,
+    fin: 5.65,
+    titre: 'IA locale. Données protégées.',
+    texte: 'Le modèle, l’index et les documents restent sur place. Rien ne sort du réseau.',
+  },
+];
+---
+
+<div id="piste">
+  <div id="cadre">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="accueil" set:html={afficherAccueil(contenu)} />
+    <div id="indication">Faites défiler pour voir le CV</div>
+    {LEGENDES.map(({ debut, fin, titre, texte }) => (
+      <section class="legende" data-debut={debut} data-fin={fin}>
+        <h2>{titre}</h2>
+        <p>{texte}</p>
+      </section>
+    ))}
+    <dl id="instruments" aria-hidden="true">
+      <div>
+        <dt>Vitesse</dt>
+        <dd>
+          <span id="vitesse">0</span>
+          <small>kt</small>
+        </dd>
+      </div>
+      <div>
+        <dt>Altitude</dt>
+        <dd>
+          <span id="altitude">0</span>
+          <small>ft</small>
+        </dd>
+      </div>
+    </dl>
+    <ol id="etapes" set:html={afficherEtapes(contenu)} />
+  </div>
+</div>
