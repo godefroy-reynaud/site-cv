@@ -1,0 +1,11 @@
+# Bibliothèques téléchargées par npm install
+node_modules/
+
+# Site généré par npm run build
+dist/
+.astro/
+
+# Fichiers créés par le système ou l'éditeur de code
+.DS_Store
+Thumbs.db
+.vscode/
