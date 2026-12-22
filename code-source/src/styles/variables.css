@@ -1,0 +1,10 @@
+/* Couleurs du site. Les couleurs de la scène 3D sont dans scene3d/matieres/couleurs.js. */
+:root {
+  color-scheme: dark;
+  --nuit: #020817; /* fond */
+  --glace: #e4f6ff; /* titres et boutons */
+  --texte: #cfe3ef; /* textes courants */
+  --doux: #a3c4d8; /* textes secondaires */
+  --lien: #8bdcff; /* liens et dates */
+  --cyan: #5fd0ff; /* traits lumineux */
+}

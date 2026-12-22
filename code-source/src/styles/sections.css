@@ -1,0 +1,51 @@
+/* Mise en page commune à toutes les sections du CV. */
+#suite > section,
+.fiche {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 120px) max(4vw, 20px) 0;
+}
+
+#suite h2 {
+  font-size: clamp(34px, 4.4vw, 60px);
+  margin: 0 0 clamp(28px, 4vw, 56px);
+  letter-spacing: -0.01em;
+}
+
+#suite p,
+#suite li,
+.fiche p {
+  color: var(--texte);
+}
+
+#suite p {
+  margin: 10px 0 0;
+  max-width: 64ch;
+}
+
+#suite .actions {
+  margin-top: 32px;
+}
+
+#suite ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 64ch;
+}
+#suite .quoi li,
+.facon li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+#suite .quoi li::before,
+.facon li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.86em;
+  width: 9px;
+  height: 2px;
+  background: var(--cyan);
+}
