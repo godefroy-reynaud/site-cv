@@ -1,0 +1,104 @@
+/* Page détaillée d'un projet. La classe « lecture » sur <body> la montre et cache le reste. */
+#fiche {
+  display: none;
+  min-height: 100vh;
+}
+
+.lecture #fiche {
+  display: block;
+}
+.lecture #piste,
+.lecture #suite {
+  display: none;
+}
+
+.fiche {
+  padding-top: 104px;
+  padding-bottom: 40px;
+}
+
+.fiche h1 {
+  margin: 14px 0 20px;
+  font-size: clamp(36px, 5.6vw, 80px);
+  outline: none;
+  text-shadow: none;
+  max-width: 16em;
+}
+
+.galerie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(16px, 2vw, 28px);
+  margin: clamp(32px, 5vw, 60px) 0 0;
+}
+
+.galerie figure {
+  flex: 0 1 auto;
+}
+.galerie.plusieurs figure {
+  max-width: calc(50% - 14px);
+}
+
+.galerie img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 6px;
+}
+
+.fiche > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 10px 40px;
+  padding-top: clamp(36px, 4.4vw, 60px);
+}
+
+.fiche section h2 {
+  font-size: clamp(23px, 2vw, 28px);
+}
+
+.fiche section p {
+  margin: 0 0 14px;
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+
+.suivant {
+  display: block;
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: 28px;
+  border-top: 1px solid #17395c;
+  font-size: clamp(26px, 3.4vw, 46px);
+  font-weight: 650;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.suivant span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--lien);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.suivant:hover {
+  color: var(--lien);
+}
+
+@media (max-width: 820px) {
+  .galerie.plusieurs figure {
+    max-width: 100%;
+  }
+  .fiche > section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
