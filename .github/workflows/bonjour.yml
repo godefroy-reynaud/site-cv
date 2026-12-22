@@ -1,0 +1,10 @@
+name: Bonjour
+
+on: push
+
+jobs:
+  saluer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Bonjour depuis GitHub"
+      - run: ls -a
