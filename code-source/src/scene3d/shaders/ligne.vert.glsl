@@ -27,10 +27,6 @@ void main() {
   vM = smoothstep(aR.x * 0.6, aR.x * 0.6 + 0.4, uMorph);
 #endif
   vec4 pa = modelViewMatrix * vec4(a, 1.0), pb = modelViewMatrix * vec4(b, 1.0);
-#ifdef MORPH
-  pa = aimanter(pa);
-  pb = aimanter(pb);
-#endif
   vZ = -pa.z;
   if (pa.z > -0.1 && pb.z < -0.1)
     pa = mix(pa, pb, (-0.1 - pa.z) / (pb.z - pa.z));

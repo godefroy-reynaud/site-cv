@@ -56,7 +56,7 @@ export function creerScene(canvas, { calme = false } = {}) {
   const ciel = creerCiel(partage);
   const piste = creerPiste(partage);
   const sillage = creerSillage(partage);
-  const aimant = creerAimant(partage.uAimant.value);
+  const aimant = creerAimant(reseau);
 
   const avion = new THREE.Group();
   avion.add(rafale.groupe, reseau.groupe, verrouillage.groupe);
@@ -233,12 +233,12 @@ export function creerScene(canvas, { calme = false } = {}) {
       partage.uFeu.value = arrivee ? 0.55 : adoucir(6.25, 6.7, t);
       sillage.groupe.visible = arrivee;
 
-      aimant.animer(temps, 1 - adoucir(0.5, 0.9, t));
       animerFormation(t);
       if (arrivee) animerArrivee(t, temps);
       else animerVol(t, temps);
       animerDecor(t);
       camera.updateMatrixWorld();
+      aimant.animer(temps, 1 - adoucir(0.5, 0.9, t), camera);
       verrouillage.animer(t, camera, temps);
       image.dessiner();
     },

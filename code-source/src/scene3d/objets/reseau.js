@@ -14,7 +14,6 @@ import {
   trouverPointAMoyenneDistance,
   vecteurAleatoire,
 } from './placements.js';
-import aimant from '../shaders/aimant.glsl?raw';
 import deplacement from '../shaders/deplacement.glsl?raw';
 import vertexShader from '../shaders/neurones.vert.glsl?raw';
 import fragmentShader from '../shaders/neurones.frag.glsl?raw';
@@ -171,7 +170,7 @@ function creerPoints({ neurones, surface, chemins, calculerRetard }, partage, ha
       uCoul: { value: CYAN },
       uGlace: { value: GLACE },
     },
-    vertexShader: aimant + deplacement + vertexShader,
+    vertexShader: deplacement + vertexShader,
     fragmentShader,
   });
   const points = new THREE.Points(geometrie, matiere);

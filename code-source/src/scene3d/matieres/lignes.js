@@ -3,7 +3,6 @@
  * pixel : chaque segment est donc un petit rectangle tourné vers l'écran.
  */
 import * as THREE from 'three';
-import aimant from '../shaders/aimant.glsl?raw';
 import deplacement from '../shaders/deplacement.glsl?raw';
 import vertexShader from '../shaders/ligne.vert.glsl?raw';
 import fragmentShader from '../shaders/ligne.frag.glsl?raw';
@@ -64,7 +63,7 @@ function creerGeometrie(segments, morph) {
  * @param {number} [options.epaisseur] en pixels
  * @param {THREE.Color} [options.couleur]
  * @param {boolean} [options.morph] les lignes partent du réseau de neurones et
- *   sont attirées par la souris
+ *   suivent leurs déplacements
  * @param {string} [options.effet] instructions GLSL ajoutées au fragment shader,
  *   qui peuvent modifier la couleur c et l'intensité al
  * @returns {THREE.Mesh}
@@ -89,7 +88,7 @@ export function creerLignes(
       uTete: { value: 1 },
       uOrange: { value: ORANGE },
     },
-    vertexShader: aimant + deplacement + vertexShader,
+    vertexShader: deplacement + vertexShader,
     fragmentShader: fragmentShader.replace('// {{EFFET}}', effet),
   });
   const lignes = new THREE.Mesh(creerGeometrie(segments, morph), matiere);

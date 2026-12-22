@@ -9,7 +9,7 @@ void main() {
   vec3 p = mix(aDeb + lireDeplacement(aLien.xy, aLien.z), position, m);
   p.xy += vec2(-p.y, p.x) * sin(m * 3.14159) * 0.22;
   p += (1.0 - m) * 0.35 * sin(uTime * 0.5 + aDeb.yzx * 0.7);
-  vec4 q = aimanter(modelViewMatrix * vec4(p, 1.0));
+  vec4 q = modelViewMatrix * vec4(p, 1.0);
   q.xyz *= 1.0 - 0.07 / max(length(q.xyz), 0.5);
   vI = aInf.x;
   vM = m;
