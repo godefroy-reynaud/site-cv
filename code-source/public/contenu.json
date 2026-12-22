@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "profil": {
+    "nom": "Godefroy Reynaud",
+    "titre": "Élève-ingénieur en informatique, INSA Lyon",
+    "accroche": "IA locale, agents et RAG sécurisé",
+    "texte": "Formé du bas niveau (C, C++, systèmes) à l’IA appliquée, je conçois des outils de bout en bout : un système RAG 100 % local à l’ONERA, une application de gestion de budget publiée sur l’App Store.",
+    "emailMasque": "==gcm5ibvlHbtE2culGM0UCZ1Fmb5Vmcuk3byZWZk92Z",
+    "linkedin": "https://www.linkedin.com/in/godefroy-reynaud",
+    "github": "https://github.com/godefroy-reynaud",
+    "cvPdf": "cv-godefroy-reynaud.pdf"
+  },
+  "experiences": [
+    {
+      "id": "insa-racing-team",
+      "titre": "Responsable du pôle fabrication",
+      "organisation": "INSA Racing Team",
+      "lieu": "Lyon",
+      "debut": "2026-09",
+      "fin": "",
+      "resume": "Je pilote la production des pièces mécaniques d’une monoplace électrique.",
+      "points": [
+        "Encadrement direct de dix équipiers en atelier.",
+        "Plannings d’usinage et répartition des pièces selon le niveau de chacun sur les machines.",
+        "Membre du pôle depuis mars 2026 : usinage, rectification et analyse critique des plans."
+      ],
+      "aLaUne": true,
+      "projet": "monoplace",
+      "images": []
+    },
+    {
+      "id": "onera",
+      "titre": "Stage R&D, ingénieur IA",
+      "organisation": "ONERA",
+      "lieu": "Salon-de-Provence",
+      "debut": "2026-06",
+      "fin": "2026-08",
+      "resume": "Système RAG sécurisé, 100 % local, conçu et déployé en autonomie.",
+      "points": [
+        "Comparaison et choix du modèle, indexation vectorielle, interface utilisateur et documentation technique.",
+        "Agent IA qui restructure automatiquement des données au format BIDS."
+      ],
+      "aLaUne": true,
+      "projet": "rag-local",
+      "images": []
+    },
+    {
+      "id": "chef-unite",
+      "titre": "Chef d’unité (BAFA)",
+      "organisation": "Scouts et Guides de France",
+      "lieu": "Pertuis",
+      "debut": "2025-09",
+      "fin": "",
+      "resume": "Je dirige une unité de plus de 25 jeunes de 11 à 14 ans.",
+      "points": [
+        "Coordination d’une équipe d’animateurs.",
+        "Sécurité, budget et organisation des camps."
+      ],
+      "aLaUne": false,
+      "projet": "",
+      "images": []
+    },
+    {
+      "id": "finoria",
+      "titre": "Fondateur et développeur",
+      "organisation": "Finoria",
+      "lieu": "Projet personnel",
+      "debut": "2024",
+      "fin": "",
+      "resume": "Application mobile de gestion de budget. iOS publiée, Android en cours.",
+      "points": [
+        "Conception et développement en solo, de l’interface aux tests et à la publication.",
+        "Développement accéléré par des outils d’IA générative, pour l’architecture et le débogage."
+      ],
+      "aLaUne": true,
+      "projet": "finoria",
+      "images": []
+    },
+    {
+      "id": "insa-lyon",
+      "titre": "Cycle ingénieur, département Informatique",
+      "organisation": "INSA Lyon",
+      "lieu": "Lyon",
+      "debut": "2023",
+      "fin": "",
+      "resume": "Formation d’ingénieur en informatique.",
+      "points": [],
+      "aLaUne": true,
+      "projet": "",
+      "images": []
+    },
+    {
+      "id": "freelance",
+      "titre": "Développeur web indépendant",
+      "organisation": "Freelance",
+      "lieu": "",
+      "debut": "2019",
+      "fin": "2023",
+      "resume": "Conception et mise en ligne de sites pour des clients.",
+      "points": [
+        "Design, intégration, affichage sur mobile et bases du référencement."
+      ],
+      "aLaUne": false,
+      "projet": "",
+      "images": []
+    }
+  ],
+  "projets": [
+    {
+      "id": "rag-local",
+      "titre": "Un système RAG 100 % local",
+      "resume": "Interroger ses documents avec une IA, sans qu’aucune donnée ne sorte du réseau.",
+      "probleme": "Les assistants IA en ligne envoient les documents vers des serveurs extérieurs. Pour des données confidentielles, le modèle, l’index et les documents doivent rester sur place.",
+      "role": "J’ai mené ce projet en autonomie pendant mon stage R&D à l’ONERA, des choix technologiques aux tests.",
+      "solution": "Une architecture sécurisée qui fonctionne entièrement en local. J’ai comparé plusieurs modèles pour choisir le plus adapté, configuré l’indexation vectorielle, conçu l’interface et rédigé la documentation technique.\nJ’ai aussi développé un agent IA autonome qui analyse, nettoie et restructure des données complexes au format BIDS, un standard d’imagerie cérébrale.",
+      "appris": "Choisir un modèle sur des mesures plutôt que sur une réputation, et documenter pour que le système reste utilisable par d’autres.",
+      "technologies": [
+        "LLM local",
+        "RAG",
+        "Indexation vectorielle",
+        "Agents IA",
+        "BIDS"
+      ],
+      "liens": [],
+      "aLaUne": true,
+      "images": [
+        {
+          "fichier": "rag-local.svg",
+          "alt": "Des documents reliés à un réseau de neurones protégé par un bouclier et un cadenas, dans un périmètre fermé",
+          "legende": "Les documents, l’index et le modèle restent dans le périmètre local."
+        }
+      ]
+    },
+    {
+      "id": "finoria",
+      "titre": "Finoria",
+      "resume": "L’application de gestion de budget que j’ai conçue et publiée.",
+      "probleme": "Suivre ses comptes, ses dépenses récurrentes et ses dépenses à venir dans une seule application, simple à utiliser.",
+      "role": "Je suis seul sur le projet : design, logique métier, développement, tests et publication.",
+      "solution": "Une application iOS en Swift et SwiftUI, publiée sur l’App Store. Elle montre le solde, les récurrences et la répartition des dépenses, et permet d’importer ou d’exporter les transactions en CSV. La version Android est en cours.",
+      "appris": "Mener un produit jusqu’au bout, et utiliser l’IA générative pour aller plus vite sans perdre la maîtrise de l’architecture.",
+      "technologies": [
+        "Swift",
+        "SwiftUI",
+        "iOS",
+        "Android",
+        "UI/UX"
+      ],
+      "liens": [
+        {
+          "texte": "Voir sur l’App Store",
+          "url": "https://apps.apple.com/fr/app/finoria-finances-budget/id6757228128"
+        }
+      ],
+      "aLaUne": true,
+      "images": [
+        {
+          "fichier": "finoria-accueil.webp",
+          "alt": "Écran d’accueil de Finoria avec le solde du compte, les raccourcis et les récurrences",
+          "legende": "L’accueil : solde, raccourcis et récurrences."
+        },
+        {
+          "fichier": "finoria-analyses.webp",
+          "alt": "Écran d’analyse de Finoria avec un graphique des dépenses par catégorie",
+          "legende": "L’analyse des dépenses par catégorie."
+        }
+      ]
+    },
+    {
+      "id": "monoplace",
+      "titre": "La monoplace de l’INSA Racing Team",
+      "resume": "Faire fabriquer, à temps et aux bonnes cotes, les pièces d’une voiture de course étudiante.",
+      "probleme": "La Formula Student réunit 130 équipes autour d’un cahier des charges strict. Chaque pièce doit être réalisable, conforme au plan et prête à temps.",
+      "role": "Je suis responsable du pôle fabrication et j’encadre dix équipiers. Je fais le lien avec les pôles conception, châssis et électronique.",
+      "solution": "J’affecte les pièces selon le niveau de chacun sur les machines, j’organise les plannings d’usinage et j’anime les réunions. En amont, l’analyse critique des plans permet de vérifier que les pièces sont fabricables.",
+      "appris": "Faire progresser une équipe tout en tenant un planning, et parler le même langage que des métiers différents du mien.",
+      "technologies": [
+        "Usinage",
+        "Lecture de plans",
+        "Gestion de production",
+        "Management"
+      ],
+      "liens": [],
+      "aLaUne": true,
+      "images": [
+        {
+          "fichier": "insa-racing-piste.webp",
+          "alt": "Monoplace noire et rouge de l’INSA Lyon lancée sur un circuit",
+          "legende": "Une monoplace de l’équipe sur le circuit de Magny-Cours."
+        },
+        {
+          "fichier": "insa-racing-arrivee.webp",
+          "alt": "La monoplace numéro 369 franchit la ligne à damier",
+          "legende": "La numéro 369 franchit la ligne."
+        }
+      ]
+    }
+  ],
+  "facon": [
+    {
+      "id": "chef-scout",
+      "titre": "Prendre soin d’un groupe",
+      "texte": "Chez les Scouts et Guides de France, je suis responsable de jeunes de 11 à 14 ans. Leur sécurité, le budget et les camps reposent sur l’équipe que je coordonne.",
+      "preuves": [
+        "Plus de 25 jeunes dans l’unité",
+        "Une équipe d’animateurs à coordonner",
+        "Scout depuis 2012, titulaire du BAFA"
+      ],
+      "grand": true,
+      "images": []
+    },
+    {
+      "id": "encadrer",
+      "titre": "Encadrer une équipe technique",
+      "texte": "À l’INSA Racing Team, je répartis le travail de dix équipiers selon ce que chacun maîtrise, et j’anime les réunions.",
+      "preuves": [],
+      "grand": false,
+      "images": []
+    },
+    {
+      "id": "autonomie",
+      "titre": "Mener un projet seul, jusqu’au bout",
+      "texte": "Le RAG de l’ONERA et Finoria, des premiers choix techniques jusqu’aux tests.",
+      "preuves": [],
+      "grand": false,
+      "images": []
+    },
+    {
+      "id": "rigueur",
+      "titre": "Décider avec rigueur",
+      "texte": "Pilote d’ULM breveté : préparer un vol, lire la météo, suivre les procédures et savoir gérer le risque.",
+      "preuves": [],
+      "grand": false,
+      "images": []
+    }
+  ],
+  "competences": [
+    {
+      "id": "ia",
+      "titre": "IA et données",
+      "elements": [
+        "LLM local",
+        "RAG",
+        "Agents IA",
+        "Indexation vectorielle",
+        "SQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "langages",
+      "titre": "Langages",
+      "elements": [
+        "C",
+        "C++",
+        "Python",
+        "Java",
+        "Swift",
+        "JavaScript",
+        "Assembleur",
+        "Matlab"
+      ]
+    },
+    {
+      "id": "systemes",
+      "titre": "Systèmes",
+      "elements": [
+        "Linux et Unix",
+        "Programmation concurrente POSIX",
+        "GDB",
+        "Valgrind",
+        "Compilation (ANTLR4)"
+      ]
+    },
+    {
+      "id": "securite",
+      "titre": "Réseaux et sécurité",
+      "elements": [
+        "IP et routage",
+        "Firewalls",
+        "VLAN",
+        "VPN",
+        "Chiffrement",
+        "Contrôle d’accès"
+      ]
+    },
+    {
+      "id": "genie-logiciel",
+      "titre": "Génie logiciel",
+      "elements": [
+        "Git",
+        "API REST et JSON",
+        "JUnit",
+        "Intégration continue",
+        "Méthodes agiles",
+        "UML"
+      ]
+    },
+    {
+      "id": "langues",
+      "titre": "Langues",
+      "elements": [
+        "Anglais courant",
+        "Allemand et espagnol, niveau scolaire"
+      ]
+    }
+  ],
+  "engagements": [
+    {
+      "id": "publication-aviation",
+      "titre": "Décarboner l’aviation",
+      "date": "2026",
+      "texte": "Co-auteur d’un chapitre publié chez Classiques Garnier, présenté à la conférence ISEOR à Lyon en 2024.",
+      "images": []
+    },
+    {
+      "id": "ulm",
+      "titre": "Brevet de pilote ULM pendulaire",
+      "date": "2024",
+      "texte": "Navigation, préparation des vols, analyse météo et respect des procédures.",
+      "images": [
+        {
+          "fichier": "ulm-pendulaire.webp",
+          "alt": "Godefroy Reynaud debout devant un ULM pendulaire, dans un champ",
+          "legende": "Élève pilote, devant un ULM pendulaire."
+        }
+      ]
+    },
+    {
+      "id": "publication-pymac",
+      "titre": "Étude de cas chez Dunod",
+      "date": "2023",
+      "texte": "Co-auteur de « Pymac : stratégie d’une agence web », dans « Pratiquer l’entrepreneuriat en 17 cas d’entreprises ».",
+      "images": []
+    },
+    {
+      "id": "prix-mereuze",
+      "titre": "Prix Dominique Méreuze",
+      "date": "2021",
+      "texte": "Prix de la Fédération française d’ULM, pour une vidéo sur le thème « Mon voyage idéal en ULM ».",
+      "images": []
+    },
+    {
+      "id": "vigie",
+      "titre": "Vigie feux de forêt",
+      "date": "2020",
+      "texte": "Aide à la surveillance avec les Marins-Pompiers de Marseille.",
+      "images": []
+    }
+  ]
+}
