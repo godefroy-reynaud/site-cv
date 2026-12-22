@@ -1,0 +1,28 @@
+/* Compétences : le domaine à gauche, les éléments à droite. */
+#competences dl > div {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 6px 50px;
+  padding: 20px 0;
+  border-top: 1px solid #17395c;
+}
+
+#competences dt {
+  font-weight: 650;
+  font-size: 20px;
+}
+
+#competences dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-size: 19px;
+  color: var(--texte);
+}
+
+@media (max-width: 820px) {
+  #competences dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

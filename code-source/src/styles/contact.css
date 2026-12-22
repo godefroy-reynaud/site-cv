@@ -1,0 +1,27 @@
+/* Contact. */
+.mail {
+  font-size: clamp(22px, 4.6vw, 58px);
+  font-weight: 600;
+  font-stretch: 105%;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: #2f7fb0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+/* Bouton affiché tant que l'adresse est masquée. */
+button.mail {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+.mail:hover {
+  text-decoration-color: var(--cyan);
+}
