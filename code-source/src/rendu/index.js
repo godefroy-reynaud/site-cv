@@ -13,7 +13,7 @@ import { afficherProfil } from './sections/profil.js';
 import { afficherProjets } from './sections/projets.js';
 
 export { afficherAccueil, afficherEtapes } from './sections/accueil.js';
-export { afficherPageProjet } from './sections/projets.js';
+export { afficherPagesProjet } from './sections/projets.js';
 
 /** Les sections, dans l'ordre d'affichage. */
 const SECTIONS = [

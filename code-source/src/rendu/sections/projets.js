@@ -50,16 +50,12 @@ function afficherPartie(titre, contenuHtml) {
 
 /**
  * Page détaillée d'un projet, à l'adresse #projet-identifiant.
- * @param {object} contenu
- * @param {string} id
- * @returns {string | null} null si le projet n'existe pas
+ * @param {object} projet
+ * @param {number} rang
+ * @param {object[]} tous
+ * @returns {string}
  */
-export function afficherPageProjet({ projets }, id) {
-  const tous = nettoyer(projets);
-  const rang = tous.findIndex((projet) => projet.id === id);
-  if (rang === -1) return null;
-
-  const projet = tous[rang];
+function afficherPageProjet(projet, rang, tous) {
   const suivant = tous.length > 1 ? tous[(rang + 1) % tous.length] : null;
   const images = nettoyer(projet.images);
   const outils = joindre(projet.technologies, (outil) => `<span>${echapper(outil)}</span>`);
@@ -82,4 +78,21 @@ export function afficherPageProjet({ projets }, id) {
       ${liens && `<p class="actions">${liens}</p>`}
       ${suivant ? `<a class="suivant" href="#projet-${echapper(suivant.id)}"><span>Projet suivant</span>${echapper(suivant.titre)}</a>` : ''}
     </article>`;
+}
+
+/**
+ * Prépare la page détaillée de chaque projet. Le navigateur ignore le contenu
+ * d'une balise <template> tant que scripts/pages-projet.js ne l'ouvre pas.
+ * @param {object} contenu
+ * @returns {string}
+ */
+export function afficherPagesProjet({ projets }) {
+  return nettoyer(projets)
+    .map(
+      (projet, rang, tous) => `
+        <template data-projet="${echapper(projet.id)}" data-titre="${echapper(projet.titre)}">
+          ${afficherPageProjet(projet, rang, tous)}
+        </template>`,
+    )
+    .join('');
 }

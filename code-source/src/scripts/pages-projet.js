@@ -1,9 +1,8 @@
 /**
  * @file Pages détaillées des projets. Leur adresse finit par #projet-identifiant :
  * elles s'ouvrent sans recharger la page, et le bouton Précédent fonctionne.
+ * Leur HTML est déjà dans la page, dans les balises <template> de #modeles.
  */
-import { afficherPageProjet } from '../rendu/index.js';
-
 const PREFIXE = '#projet-';
 
 /**
@@ -11,7 +10,12 @@ const PREFIXE = '#projet-';
  */
 function lireProjetDemande() {
   const { hash } = location;
-  return hash.startsWith(PREFIXE) ? decodeURIComponent(hash.slice(PREFIXE.length)) : null;
+  if (!hash.startsWith(PREFIXE)) return null;
+  try {
+    return decodeURIComponent(hash.slice(PREFIXE.length));
+  } catch {
+    return null; // adresse mal formée, par exemple #projet-%
+  }
 }
 
 /**
@@ -19,26 +23,24 @@ function lireProjetDemande() {
  * @param {object} options
  * @param {() => number} options.lirePosition dernière position de lecture dans le CV
  * @param {() => void} options.surRetour appelée au retour sur la page principale
- * @returns {{recevoirContenu: (contenu: object | null) => void}}
+ * @returns {{actualiser: () => void}} à appeler quand les textes ont changé
  */
 export function creerPagesProjet({ lirePosition, surRetour }) {
   const fiche = document.querySelector('#fiche');
   const titreDuSite = document.title;
-  let contenu = null;
   let positionAvantOuverture = null;
 
   const estOuverte = () => document.body.classList.contains('lecture');
 
   /**
    * Affiche une page projet à la place du CV.
-   * @param {string} html
-   * @param {string} titre
+   * @param {HTMLTemplateElement} modele
    */
-  function ouvrir(html, titre) {
+  function ouvrir(modele) {
     if (!estOuverte()) positionAvantOuverture = lirePosition();
-    fiche.innerHTML = html;
+    fiche.replaceChildren(modele.content.cloneNode(true));
     document.body.classList.add('lecture');
-    document.title = `${titre}, ${titreDuSite}`;
+    document.title = `${modele.dataset.titre}, ${titreDuSite}`;
     scrollTo({ top: 0, behavior: 'instant' });
     // les lecteurs d'écran annoncent ainsi la nouvelle page
     fiche.querySelector('h1').focus({ preventScroll: true });
@@ -65,16 +67,12 @@ export function creerPagesProjet({ lirePosition, surRetour }) {
   /** Affiche la page que demande l'adresse. */
   function actualiser() {
     const id = lireProjetDemande();
-    const html = id && contenu && afficherPageProjet(contenu, id);
-    if (html) ouvrir(html, contenu.projets.find((projet) => projet?.id === id).titre);
+    const modele = id && document.querySelector(`#modeles [data-projet="${CSS.escape(id)}"]`);
+    if (modele) ouvrir(modele);
     else if (estOuverte()) fermer();
   }
 
   addEventListener('hashchange', actualiser);
-  return {
-    recevoirContenu(nouveau) {
-      contenu = nouveau;
-      actualiser();
-    },
-  };
+  actualiser();
+  return { actualiser };
 }

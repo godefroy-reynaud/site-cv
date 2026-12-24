@@ -4,6 +4,7 @@
 import {
   afficherAccueil,
   afficherEtapes,
+  afficherPagesProjet,
   afficherSections,
   calculerEmpreinte,
 } from '../rendu/index.js';
@@ -16,6 +17,7 @@ function remplacerTextes(contenu) {
   document.querySelector('#accueil').innerHTML = afficherAccueil(contenu);
   document.querySelector('#etapes').innerHTML = afficherEtapes(contenu);
   document.querySelector('#suite').innerHTML = afficherSections(contenu);
+  document.querySelector('#modeles').innerHTML = afficherPagesProjet(contenu);
 }
 
 /**
@@ -23,7 +25,7 @@ function remplacerTextes(contenu) {
  * construction du site. S'il est absent ou illisible, la page garde les textes
  * qu'elle contient déjà.
  * @param {{surChangement: () => void}} options appelée quand les textes ont changé
- * @returns {Promise<object | null>} le contenu, ou null s'il n'a pas pu être lu
+ * @returns {Promise<void>}
  */
 export async function chargerContenu({ surChangement }) {
   try {
@@ -35,9 +37,7 @@ export async function chargerContenu({ surChangement }) {
       remplacerTextes(contenu);
       surChangement();
     }
-    return contenu;
   } catch (erreur) {
     console.warn('contenu.json est illisible : la page garde ses textes actuels.', erreur);
-    return null;
   }
 }

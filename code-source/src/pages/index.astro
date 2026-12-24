@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import Animation from '../components/Animation.astro';
 import EnTete from '../components/EnTete.astro';
 import Page from '../layouts/Page.astro';
-import { afficherSections, calculerEmpreinte } from '../rendu/index.js';
+import { afficherPagesProjet, afficherSections, calculerEmpreinte } from '../rendu/index.js';
 
 const contenu = JSON.parse(fs.readFileSync('public/contenu.json', 'utf8'));
 const { nom, titre, accroche } = contenu.profil;
@@ -24,6 +24,7 @@ const { nom, titre, accroche } = contenu.profil;
     <Animation contenu={contenu} />
     <div id="suite" set:html={afficherSections(contenu)} />
     <div id="fiche"></div>
+    <div id="modeles" hidden set:html={afficherPagesProjet(contenu)} />
   </main>
   <footer>Site statique réalisé avec Astro, Three.js et GSAP. Sans cookie ni traceur.</footer>
 </Page>

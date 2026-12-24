@@ -33,5 +33,6 @@ chargerContenu({
     animation.actualiser();
     lecture.actualiser();
     adresseEmail.actualiser();
+    pagesProjet.actualiser();
   },
-}).then(pagesProjet.recevoirContenu);
+});
