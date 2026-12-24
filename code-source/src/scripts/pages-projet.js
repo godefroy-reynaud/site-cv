@@ -37,7 +37,7 @@ export function creerPagesProjet({ lirePosition, surRetour }) {
    * @param {HTMLTemplateElement} modele
    */
   function ouvrir(modele) {
-    if (!estOuverte()) positionAvantOuverture = lirePosition();
+    if (!estOuverte()) positionAvantOuverture = lirePosition() || null;
     fiche.replaceChildren(modele.content.cloneNode(true));
     document.body.classList.add('lecture');
     document.title = `${modele.dataset.titre}, ${titreDuSite}`;
