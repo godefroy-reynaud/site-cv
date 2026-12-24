@@ -231,44 +231,6 @@
       ]
     }
   ],
-  "facon": [
-    {
-      "id": "chef-scout",
-      "titre": "Prendre soin d’un groupe",
-      "texte": "Chez les Scouts et Guides de France, je suis responsable de jeunes de 11 à 14 ans. Leur sécurité, le budget et les camps reposent sur l’équipe que je coordonne.",
-      "preuves": [
-        "Plus de 25 jeunes dans l’unité",
-        "Une équipe d’animateurs à coordonner",
-        "Scout depuis 2012, titulaire du BAFA"
-      ],
-      "grand": true,
-      "images": []
-    },
-    {
-      "id": "encadrer",
-      "titre": "Encadrer une équipe technique",
-      "texte": "À l’INSA Racing Team, je répartis le travail de dix équipiers selon ce que chacun maîtrise, et j’anime les réunions.",
-      "preuves": [],
-      "grand": false,
-      "images": []
-    },
-    {
-      "id": "autonomie",
-      "titre": "Mener un projet seul, jusqu’au bout",
-      "texte": "Le RAG de l’ONERA et Finoria, des premiers choix techniques jusqu’aux tests.",
-      "preuves": [],
-      "grand": false,
-      "images": []
-    },
-    {
-      "id": "rigueur",
-      "titre": "Décider avec rigueur",
-      "texte": "Pilote d’ULM breveté : préparer un vol, lire la météo, suivre les procédures et savoir gérer le risque.",
-      "preuves": [],
-      "grand": false,
-      "images": []
-    }
-  ],
   "competences": [
     {
       "id": "ia",

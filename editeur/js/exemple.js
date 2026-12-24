@@ -45,15 +45,6 @@
         technologies: ['Python', 'SQL'],
       },
     ],
-    facon: [
-      {
-        id: 'encadrer',
-        titre: 'Encadrer une équipe',
-        texte: 'Un exemple de situation.',
-        preuves: ['Dix personnes encadrées'],
-        grand: true,
-      },
-    ],
     competences: [{ id: 'langages', titre: 'Langages', elements: ['Python', 'JavaScript'] }],
     engagements: [{ id: 'club', titre: 'Club de sport', date: 'depuis 2023', texte: '' }],
   };

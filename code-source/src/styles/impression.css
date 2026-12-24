@@ -40,8 +40,7 @@
     color: var(--glace);
   }
 
-  #suite > section,
-  #suite #facon {
+  #suite > section {
     margin: 0;
     padding: 24pt 0 0;
     background: none;
@@ -49,14 +48,6 @@
   #suite h2 {
     margin-bottom: 12pt;
     font-size: 19pt;
-  }
-  #suite .grand p,
-  #suite .grand li {
-    color: var(--texte);
-    font-size: 11pt;
-  }
-  .grand h3 {
-    font-size: 14pt;
   }
   .jalon {
     padding-bottom: 18pt;
@@ -67,7 +58,6 @@
     break-after: avoid;
   }
   .experience,
-  .petit,
   .engagements li,
   #competences dl > div {
     break-inside: avoid;

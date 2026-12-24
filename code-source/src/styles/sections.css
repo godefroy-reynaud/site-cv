@@ -38,14 +38,12 @@
   list-style: none;
   max-width: 64ch;
 }
-#suite .experience li,
-.facon li {
+#suite .experience li {
   position: relative;
   padding: 3px 0 3px 22px;
 }
 
-#suite .experience li::before,
-.facon li::before {
+#suite .experience li::before {
   content: '';
   position: absolute;
   left: 2px;

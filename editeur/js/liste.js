@@ -122,9 +122,6 @@
     if (etat.rubrique === 'experiences') {
       return [element.organisation, ecrirePeriode(element)].filter(Boolean).join(', ');
     }
-    if (element.grand) {
-      return 'Grand bloc';
-    }
     return element.date || (element.technologies || element.elements || []).slice(0, 3).join(', ');
   }
 

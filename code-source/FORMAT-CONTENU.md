@@ -48,9 +48,6 @@ L'ordre d'affichage est l'ordre des listes.
       "images": []
     }
   ],
-  "facon": [
-    { "id": "chef-scout", "titre": "", "texte": "", "preuves": [""], "grand": true, "images": [] }
-  ],
   "competences": [{ "id": "ia", "titre": "", "elements": [""] }],
   "engagements": [{ "id": "ulm", "titre": "", "date": "", "texte": "", "images": [] }]
 }

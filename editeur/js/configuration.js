@@ -167,31 +167,6 @@
       ],
     },
 
-    facon: {
-      nom: 'Façon de travailler',
-      ajout: 'Ajouter une qualité',
-      sansTitre: 'Nouvelle qualité',
-      champs: [
-        { cle: 'titre', nom: 'Titre', type: 'texte', requis: true },
-        {
-          cle: 'grand',
-          nom: 'Grand bloc',
-          type: 'case',
-          aide: 'Occupe plus de place que les autres.',
-        },
-        { cle: 'texte', nom: 'Texte', type: 'long' },
-        {
-          cle: 'preuves',
-          nom: 'Preuves',
-          type: 'lignes',
-          ajout: 'Ajouter une preuve',
-          multiligne: true,
-          aide: 'Faits concrets et chiffres.',
-        },
-        { cle: 'images', nom: 'Images', type: 'images' },
-      ],
-    },
-
     competences: {
       nom: 'Compétences',
       ajout: 'Ajouter un groupe',
