@@ -10,13 +10,20 @@ import Page from '../layouts/Page.astro';
 import { afficherPagesProjet, afficherSections, calculerEmpreinte } from '../rendu/index.js';
 
 const contenu = JSON.parse(fs.readFileSync('public/contenu.json', 'utf8'));
-const { nom, titre, accroche, cvPdf } = contenu.profil;
+const { nom, titre, accroche, cvPdf, linkedin, github } = contenu.profil;
+const personne = {
+  name: nom,
+  jobTitle: titre,
+  description: accroche,
+  sameAs: [linkedin, github].filter(Boolean),
+};
 ---
 
 <Page
-  titre={nom}
+  titre={`${nom}, ${titre}`}
   description={`${nom}, ${titre}. ${accroche}.`}
   empreinte={calculerEmpreinte(contenu)}
+  personne={personne}
 >
   <canvas id="fond" aria-hidden="true"></canvas>
   <EnTete nom={nom} cvPdf={cvPdf} />

@@ -40,7 +40,7 @@ export function creerPagesProjet({ lirePosition, surRetour }) {
     if (!estOuverte()) positionAvantOuverture = lirePosition() || null;
     fiche.replaceChildren(modele.content.cloneNode(true));
     document.body.classList.add('lecture');
-    document.title = `${modele.dataset.titre}, ${titreDuSite}`;
+    document.title = `${modele.dataset.titre}, ${document.querySelector('header .nom').textContent.trim()}`;
     scrollTo({ top: 0, behavior: 'instant' });
     // les lecteurs d'écran annoncent ainsi la nouvelle page
     fiche.querySelector('h1').focus({ preventScroll: true });

@@ -1,8 +1,9 @@
 /**
  * @file Réglages de la construction du site.
  *
- * Toutes les adresses sont relatives : le dossier obtenu fonctionne quel que
+ * Les adresses des fichiers sont relatives : le dossier obtenu fonctionne quel que
  * soit son nom et son emplacement sur l'hébergement (/cv, /CV...).
+ * Seule ADRESSE_DU_SITE est à changer si le site déménage.
  */
 import fs from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
@@ -43,7 +44,11 @@ function rangerFichiers() {
   };
 }
 
+/** Adresse publique, lue par les moteurs de recherche et les aperçus de liens (LinkedIn...). */
+const ADRESSE_DU_SITE = 'https://godefroyinformatique.fr/cv/';
+
 export default defineConfig({
+  site: ADRESSE_DU_SITE,
   integrations: [rangerFichiers()],
   build: {
     assets: 'assets',
