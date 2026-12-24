@@ -41,7 +41,7 @@ editeur/
     ├── zip.js              Création de l'archive
     ├── messages.js         Annonces et fenêtre
     ├── champs-communs.js   Étiquette, aide et erreurs d'un champ
-    ├── champs-simples.js   Textes, cases et choix d'un projet
+    ├── champs-simples.js   Textes, cases et listes déroulantes
     ├── champs-dates.js     Dates
     ├── champs-listes.js    Listes de lignes et de liens
     ├── champs-images.js    Images d'une fiche
