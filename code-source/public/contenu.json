@@ -315,13 +315,7 @@
       "titre": "Brevet de pilote ULM pendulaire",
       "date": "2024",
       "texte": "Navigation, préparation des vols, analyse météo et respect des procédures.",
-      "images": [
-        {
-          "fichier": "ulm-pendulaire.webp",
-          "alt": "Godefroy Reynaud debout devant un ULM pendulaire, dans un champ",
-          "legende": "Élève pilote, devant un ULM pendulaire."
-        }
-      ]
+      "images": []
     },
     {
       "id": "publication-pymac",

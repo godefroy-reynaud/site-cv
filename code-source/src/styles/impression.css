@@ -58,11 +58,8 @@
     break-after: avoid;
   }
   .experience,
-  .engagements li,
+  #engagements .jalon,
   #competences dl > div {
     break-inside: avoid;
-  }
-  .vedette {
-    max-width: 8cm;
   }
 }

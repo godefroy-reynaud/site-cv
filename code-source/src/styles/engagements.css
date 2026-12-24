@@ -1,45 +1,29 @@
-/* Aviation et engagements : une photo à gauche, la liste datée à droite. */
-.engagements.avec-image {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: start;
+/* Aviation et engagements : la date à gauche du fil, le texte à droite. */
+#engagements .jalon {
+  padding-bottom: clamp(36px, 3.6vw, 52px);
 }
 
-.vedette img {
-  border-radius: 6px;
-  aspect-ratio: 16/10;
+#engagements .jalon:last-child {
+  padding-bottom: 12px;
 }
 
-#suite .engagements ul {
+#suite #engagements .repere p {
   margin: 0;
-  max-width: none;
-}
-
-.engagements li {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  padding: 0 0 26px;
-}
-
-.engagements .annee {
   color: var(--lien);
-  padding-top: 1px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-.engagements h3 {
-  font-size: 21px;
-}
-#suite .engagements p {
-  margin-top: 5px;
+#engagements h3 {
+  font-size: clamp(23px, 2vw, 27px);
 }
 
-.engagements li figure {
-  margin-top: 12px;
-}
-
-@media (max-width: 820px) {
-  .engagements.avec-image {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1000px) {
+  #suite #engagements .repere p {
+    font-size: 20px;
+    text-align: left;
   }
 }
