@@ -13,7 +13,7 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Commandes de l'animation, une fois la 3D chargée. */
 let animation;
 
-const lecture = creerLecture({ calme });
+const lecture = creerLecture();
 const adresseEmail = protegerAdresse();
 const pagesProjet = creerPagesProjet({
   lirePosition: lecture.lirePosition,

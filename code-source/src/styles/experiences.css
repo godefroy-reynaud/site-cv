@@ -1,21 +1,14 @@
-/* Détail des expériences : le nom du groupe à gauche, les expériences à droite. */
-.groupe {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 28px 50px;
-  padding-top: clamp(52px, 6vw, 88px);
-}
-
-.groupe > h3 {
+/* Expériences : le nom du groupe à gauche du fil, les encadrés à droite. */
+#experiences .repere {
   position: sticky;
   top: 104px;
   align-self: start;
 }
 
-.groupe > div {
+#experiences .etage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(36px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  gap: clamp(36px, 4vw, 56px) clamp(28px, 3.4vw, 48px);
 }
 
 .experience {
@@ -24,7 +17,7 @@
   transition: border-color 0.3s;
 }
 
-/* L'expérience choisie dans la frise */
+/* L'expérience d'où vient le visiteur, au retour d'une page projet */
 .experience:target {
   border-color: var(--glace);
 }
@@ -88,17 +81,15 @@ h4 {
   border-radius: 6px;
 }
 
-@media (max-width: 1080px) {
-  .groupe {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .groupe > h3 {
+@media (max-width: 1000px) {
+  #experiences .repere {
     position: static;
+    margin-bottom: 22px;
   }
 }
 
-@media (max-width: 700px) {
-  .groupe > div {
+@media (max-width: 760px) {
+  #experiences .etage {
     grid-template-columns: minmax(0, 1fr);
   }
 }

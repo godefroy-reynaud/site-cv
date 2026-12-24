@@ -51,7 +51,6 @@
       "categorie": "equipe",
       "debut": "2026-09",
       "fin": "",
-      "resultat": "10 équipiers encadrés",
       "resume": "Je pilote la production des pièces mécaniques d’une monoplace électrique.",
       "points": [
         "Encadrement direct de dix équipiers en atelier.",
@@ -70,7 +69,6 @@
       "categorie": "technique",
       "debut": "2026-06",
       "fin": "2026-08",
-      "resultat": "RAG 100 % local",
       "resume": "Système RAG sécurisé, 100 % local, conçu et déployé en autonomie.",
       "points": [
         "Comparaison et choix du modèle, indexation vectorielle, interface utilisateur et documentation technique.",
@@ -88,7 +86,6 @@
       "categorie": "equipe",
       "debut": "2025-09",
       "fin": "",
-      "resultat": "Plus de 25 jeunes",
       "resume": "Je dirige une unité de plus de 25 jeunes de 11 à 14 ans.",
       "points": [
         "Coordination d’une équipe d’animateurs.",
@@ -106,7 +103,6 @@
       "categorie": "technique",
       "debut": "2024",
       "fin": "",
-      "resultat": "Publiée sur l’App Store",
       "resume": "Application mobile de gestion de budget. iOS publiée, Android en cours.",
       "points": [
         "Conception et développement en solo, de l’interface aux tests et à la publication.",
@@ -124,7 +120,6 @@
       "categorie": "formation",
       "debut": "2023",
       "fin": "",
-      "resultat": "",
       "resume": "Formation d’ingénieur en informatique.",
       "points": [],
       "aLaUne": true,
@@ -139,7 +134,6 @@
       "categorie": "technique",
       "debut": "2019",
       "fin": "2023",
-      "resultat": "",
       "resume": "Conception et mise en ligne de sites pour des clients.",
       "points": [
         "Design, intégration, affichage sur mobile et bases du référencement."

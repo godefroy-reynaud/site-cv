@@ -123,12 +123,6 @@
           aide: 'Affichée dans la traînée de l’avion, qui en montre quatre au maximum.',
         },
         {
-          cle: 'resultat',
-          nom: 'Fait marquant',
-          type: 'texte',
-          aide: 'Deux à cinq mots affichés dans la frise, par exemple « 10 équipiers encadrés ».',
-        },
-        {
           cle: 'resume',
           nom: 'Résumé',
           type: 'long',

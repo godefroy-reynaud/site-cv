@@ -32,14 +32,14 @@ code-source/
     ├── components/          En-tête et zone d'animation
     ├── rendu/               Transforme contenu.json en HTML
     │   ├── index.js         Ordre des sections
-    │   ├── texte.js, dates.js, elements.js
-    │   └── sections/        Un fichier par section, et la frise des expériences
+    │   ├── texte.js, dates.js, elements.js, fil.js
+    │   └── sections/        Un fichier par section
     ├── scripts/             Comportement de la page
     │   ├── main.js          Point d'entrée
     │   ├── adresse-email.js Affiche l'adresse e-mail aux visiteurs seulement
     │   ├── contenu.js       Charge contenu.json
     │   ├── pages-projet.js  Ouvre et ferme les pages projet
-    │   ├── lecture.js       Avion sur la frise des expériences, menu
+    │   ├── lecture.js       Avion le long des expériences et des engagements, menu
     │   └── fond-neurones.js Fond discret derrière les textes
     ├── scene3d/             L'animation
     │   ├── animation.js     Relie le défilement à la scène
@@ -80,7 +80,6 @@ Seule exception : sur la première page, les neurones réagissent à la souris. 
 | L'ordre des sections                                           | `src/rendu/index.js`                |
 | Le contenu d'une section                                       | `src/rendu/sections/`               |
 | Les groupes d'expériences et leur ordre                        | `src/rendu/sections/experiences.js` |
-| L'échelle de temps de la frise                                 | `src/rendu/sections/frise.js`       |
 | L'adresse publique du site                                     | `astro.config.mjs`                  |
 | L'image de l'aperçu LinkedIn                                   | `public/images/partage.jpg`         |
 | Le menu                                                        | `src/components/EnTete.astro`       |
@@ -101,8 +100,7 @@ Pour examiner un moment précis de l'animation : ajouter `#essai` à l'adresse, 
 - **Astro.** Il assemble des composants en une page HTML ordinaire et n'ajoute aucun code inutile au navigateur.
 - **Three.js et GSAP.** Three.js donne accès à la carte graphique. GSAP lie l'animation au défilement avec un mouvement souple.
 - **Avion modélisé par le code.** Aucun modèle téléchargé, donc aucune licence, et une forme légère à charger.
-- **Frise des expériences.** Une échelle de temps commune montre d'un coup d'œil ce qui est en cours et ce qui a été mené en parallèle. Elle est faite en HTML et en CSS, sans bibliothèque.
-- **3D chargée après le CV.** Le menu, la frise et les pages projet fonctionnent avant l'arrivée de Three.js. Si un script manque, les textes s'affichent sans la 3D.
+- **3D chargée après le CV.** Le menu et les pages projet fonctionnent avant l'arrivée de Three.js. Si un script manque, les textes s'affichent sans la 3D.
 - **Adresses relatives.** Le site fonctionne dans un dossier de n'importe quel nom.
 - **Fichiers réduits en ligne.** `npm run build` retire les commentaires et les espaces des scripts et des styles pour accélérer le chargement. Le code à lire est ici, dans `src/`. La suite de lettres dans un nom comme `site.B4dTt6TT.js` change avec le contenu : un visiteur ne garde jamais une ancienne version.
 - **Adresse e-mail masquée.** La page et `contenu.json` n'en contiennent qu'une forme encodée, affichée en clair après un geste du visiteur. Dans le PDF, elle est dessinée au lieu d'être écrite. Cela arrête les robots simples, pas un programme conçu pour ce site.

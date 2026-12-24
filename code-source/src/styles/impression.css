@@ -15,7 +15,8 @@
   #fond,
   header,
   footer,
-  .curseur,
+  .avion,
+  .trace,
   .actions,
   .experience .lien,
   #contact {
@@ -39,15 +40,6 @@
     color: var(--glace);
   }
 
-  /* les barres de la frise gardent leur couleur */
-  .piste i {
-    print-color-adjust: exact;
-    box-shadow: none;
-  }
-  .equipe {
-    --barre: #7d97ab;
-  }
-
   #suite > section,
   #suite #facon {
     margin: 0;
@@ -66,8 +58,8 @@
   .grand h3 {
     font-size: 14pt;
   }
-  .groupe {
-    padding-top: 18pt;
+  .jalon {
+    padding-bottom: 18pt;
   }
 
   h2,
@@ -76,7 +68,6 @@
   }
   .experience,
   .projet,
-  .frise li,
   .petit,
   .engagements li,
   #competences dl > div {

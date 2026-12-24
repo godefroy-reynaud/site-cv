@@ -1,11 +1,11 @@
 /**
- * @file Section « Expériences » : la frise, pour tout voir d'un coup d'œil, puis
- * le détail, groupé par catégorie.
+ * @file Section « Expériences » : groupées par catégorie le long du fil que
+ * descend l'avion.
  */
 import { ecrirePeriode } from '../dates.js';
 import { afficherImage } from '../elements.js';
+import { afficherFil, afficherJalon } from '../fil.js';
 import { echapper, joindre, nettoyer, puces } from '../texte.js';
-import { afficherFrise } from './frise.js';
 
 /** Les groupes, dans l'ordre d'affichage. La clé est le champ « categorie ». */
 const CATEGORIES = {
@@ -64,18 +64,15 @@ export function afficherExperiences({ experiences, projets }) {
   const groupes = grouper(nettoyer(experiences));
   if (!groupes.length) return '';
   const projetsParId = new Map(nettoyer(projets).map((projet) => [projet.id, projet]));
-  const details = joindre(
-    groupes,
-    (groupe) => `
-      <div class="groupe">
-        <h3>${echapper(groupe.titre)}</h3>
-        <div>${joindre(groupe.experiences, (experience) => afficherExperience(experience, projetsParId))}</div>
-      </div>`,
+  const jalons = joindre(groupes, (groupe) =>
+    afficherJalon(
+      `<h3>${echapper(groupe.titre)}</h3>`,
+      joindre(groupe.experiences, (experience) => afficherExperience(experience, projetsParId)),
+    ),
   );
   return `
     <section id="experiences">
       <h2>Expériences et formation</h2>
-      ${afficherFrise(groupes.flatMap((groupe) => groupe.experiences))}
-      ${details}
+      ${afficherFil(jalons)}
     </section>`;
 }

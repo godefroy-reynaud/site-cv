@@ -22,7 +22,6 @@
         categorie: 'technique',
         debut: '2026-06',
         fin: '2026-08',
-        resultat: 'Prototype livré',
         resume: 'Un résumé en une phrase.',
         points: ['Un premier résultat', 'Un second résultat'],
         aLaUne: true,

@@ -27,7 +27,6 @@ L'ordre d'affichage est l'ordre des listes.
       "categorie": "technique",
       "debut": "2026-06",
       "fin": "2026-08",
-      "resultat": "",
       "resume": "",
       "points": [""],
       "aLaUne": true,
@@ -65,7 +64,6 @@ L'ordre d'affichage est l'ordre des listes.
 - `emailMasque` : adresse e-mail encodée en base64 puis écrite à l'envers, pour gêner les robots. L'éditeur l'affiche en clair et la masque à l'enregistrement. Ne pas ajouter de champ `email` en clair : le fichier est public.
 - `essentiel` : les faits à lire en premier, affichés à côté de la présentation. Cinq ou six au maximum.
 - `categorie` d'une expérience : `technique`, `equipe` ou `formation`. Elle décide du groupe où l'expérience s'affiche. Sans catégorie : « Autres expériences », en dernier.
-- `resultat` d'une expérience : deux à cinq mots, affichés dans la frise. Un fait vérifiable, par exemple « 10 équipiers encadrés ».
 - `projet` : id d'un projet, ou vide.
 - `aLaUne` sur une expérience : elle apparaît dans la traînée de l'avion.
 

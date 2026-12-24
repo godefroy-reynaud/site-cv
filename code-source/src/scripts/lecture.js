@@ -1,36 +1,36 @@
 /**
- * @file Suit la lecture du CV : l'avion parcourt la frise des expériences et le
- * menu souligne la section affichée.
+ * @file Suit la lecture du CV : l'avion descend le long de chaque fil et le menu
+ * souligne la section affichée.
  */
 
-// Hauteurs dans la fenêtre, de 0 (haut) à 1 (bas).
-/** Hauteur de la frise quand l'avion part, puis quand il arrive à aujourd'hui. */
-const DEPART_AVION = 0.85;
-const ARRIVEE_AVION = 0.35;
-/** Une section est lue quand son début dépasse cette hauteur. */
+/** Hauteur du point de lecture dans la fenêtre, de 0 (haut) à 1 (bas). */
+const REPERE_AVION = 0.6;
 const REPERE_MENU = 0.45;
 const HAUTEUR_ENTETE = 90;
 
 /**
  * Démarre le suivi.
- * @param {{calme: boolean}} options calme : la frise reste complète, sans mouvement
  * @returns {{actualiser: () => void, lirePosition: () => number}} actualiser : les textes
  *   ont changé ; lirePosition : dernier défilement connu dans le CV
  */
-export function creerLecture({ calme }) {
+export function creerLecture() {
   const piste = document.querySelector('#piste');
   const menu = document.querySelector('header nav');
   const liens = [...menu.querySelectorAll('a')];
   let lienActif;
   let position = 0;
-  let frise;
+  let fils;
 
-  /** Fait avancer l'avion sur la frise, qui se dessine derrière lui. */
-  function avancerAvion() {
-    if (calme || !frise) return;
-    const hauteur = frise.getBoundingClientRect().top / innerHeight;
-    const avancement = (DEPART_AVION - hauteur) / (DEPART_AVION - ARRIVEE_AVION);
-    frise.style.setProperty('--avancement', Math.min(1, Math.max(0, avancement)).toFixed(4));
+  /** Place chaque avion à hauteur de lecture et allume les jalons dépassés. */
+  function avancerAvions() {
+    for (const { fil, jalons } of fils) {
+      const { top, height } = fil.getBoundingClientRect();
+      const distance = Math.min(height, Math.max(0, innerHeight * REPERE_AVION - top));
+      fil.style.setProperty('--avancement', `${distance}px`);
+      for (const jalon of jalons) {
+        jalon.classList.toggle('passe', jalon.offsetTop + 12 < distance);
+      }
+    }
   }
 
   /** Souligne dans le menu la dernière section atteinte. */
@@ -55,13 +55,16 @@ export function creerLecture({ calme }) {
     const basAnimation = piste.getBoundingClientRect().bottom;
     document.body.classList.toggle('atterri', basAnimation < HAUTEUR_ENTETE);
     if (basAnimation > innerHeight) return; // l'animation occupe encore l'écran
-    avancerAvion();
+    avancerAvions();
     soulignerMenu();
   }
 
   /** Retrouve les éléments de la page, après un changement de contenu. */
   function actualiser() {
-    frise = document.querySelector('.frise');
+    fils = [...document.querySelectorAll('.fil')].map((fil) => ({
+      fil,
+      jalons: [...fil.querySelectorAll('.jalon')],
+    }));
     suivre();
   }
 
