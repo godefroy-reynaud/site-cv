@@ -9,7 +9,7 @@ Site d'une page qui présente le CV de Godefroy Reynaud, avec une animation 3D l
 
 Chaque dossier a son propre `README.md`.
 
-## Principe
+## Principe 
 
 ```text
 code-source/  ─→  npm run build  ─→  code-source/dist/  ─→  hébergement
