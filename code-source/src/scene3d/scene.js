@@ -68,6 +68,7 @@ export function creerScene(canvas, { calme = false } = {}) {
   let aspect = 1;
   let etroit = false;
   let qualite = 1;
+  let derniereTaille = '';
   const regard = { x: 0, y: 0, cibleX: 0, cibleY: 0 }; // la caméra suit un peu la souris
 
   // objets réutilisés à chaque image, pour ne pas solliciter la mémoire
@@ -196,6 +197,10 @@ export function creerScene(canvas, { calme = false } = {}) {
   function redimensionner() {
     const { clientWidth: largeur, clientHeight: hauteur } = canvas;
     if (!largeur || !hauteur) return; // scène cachée pendant la lecture d'un projet
+    // sur téléphone, la barre d'adresse signale un changement de taille sans effet ici
+    const taille = [largeur, hauteur, window.devicePixelRatio, qualite].join();
+    if (taille === derniereTaille) return;
+    derniereTaille = taille;
     aspect = largeur / hauteur;
     etroit = aspect < 0.85;
     const compact = etroit || largeur < LARGEUR_COMPACTE;

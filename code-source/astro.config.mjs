@@ -11,6 +11,7 @@ import { defineConfig } from 'astro/config';
  * Range les fichiers produits par Astro.
  * - Polices : Astro écrit leur adresse par rapport à la page, alors que le
  *   navigateur la lit par rapport au fichier CSS, déjà dans assets/.
+ * - Fichiers chargés à la demande : même décalage d'adresse, dans les scripts.
  * - Script d'entrée : son nom automatique est illisible, il devient « page ».
  * @returns {import('astro').AstroIntegration}
  */
@@ -27,6 +28,9 @@ function rangerFichiers() {
         for (const nom of await fs.readdir(assets)) {
           if (nom.endsWith('.css')) {
             await remplacer(new URL(nom, assets), 'url(./assets/', 'url(./');
+          }
+          if (nom.endsWith('.js')) {
+            await remplacer(new URL(nom, assets), '"./assets/', '"./');
           }
           if (nom.startsWith('Page.astro')) {
             const nouveauNom = `page.${nom.split('.').at(-2)}.js`;
@@ -58,7 +62,8 @@ export default defineConfig({
             groups: [
               { name: 'three', test: /node_modules[\\/]three/ },
               { name: 'gsap', test: /node_modules[\\/]gsap/ },
-              { name: 'site', test: /src[\\/](scripts|scene3d|rendu)/ },
+              { name: 'animation', test: /src[\\/]scene3d/ },
+              { name: 'site', test: /src[\\/](scripts|rendu)/ },
             ],
           },
         },

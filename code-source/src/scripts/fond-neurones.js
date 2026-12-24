@@ -30,6 +30,7 @@ export function dessinerFond({ calme }) {
   const piste = document.querySelector('#piste');
   const dessin = canvas.getContext('2d');
   let points = [];
+  let largeur = 0;
 
   /** Avance chaque point. Celui qui sort d'un côté rentre de l'autre. */
   function deplacer() {
@@ -66,14 +67,20 @@ export function dessinerFond({ calme }) {
     });
   }
 
-  /** Adapte le dessin à la fenêtre. Les points sont recréés. */
+  /**
+   * Adapte le dessin à la fenêtre. Les points sont recréés seulement si la largeur
+   * change : sur téléphone, la barre d'adresse fait varier la hauteur sans cesse.
+   */
   function redimensionner() {
     const densite = Math.min(2, devicePixelRatio || 1);
     canvas.width = innerWidth * densite;
     canvas.height = innerHeight * densite;
     dessin.setTransform(densite, 0, 0, densite, 0, 0);
-    const nombre = Math.min(POINTS_MAX, (innerWidth * innerHeight) / SURFACE_PAR_POINT);
-    points = Array.from({ length: Math.round(nombre) }, creerPoint);
+    if (innerWidth !== largeur) {
+      largeur = innerWidth;
+      const nombre = Math.min(POINTS_MAX, (innerWidth * innerHeight) / SURFACE_PAR_POINT);
+      points = Array.from({ length: Math.round(nombre) }, creerPoint);
+    }
     dessiner();
   }
 
