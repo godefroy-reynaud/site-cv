@@ -14,7 +14,7 @@ const { titre, description, empreinte } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="sans3d">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,9 +23,17 @@ const { titre, description, empreinte } = Astro.props;
     <meta name="theme-color" content="#020817" />
     <link rel="icon" href="icone.svg" type="image/svg+xml" />
     <script is:inline>
-      // Page ouverte par double-clic : le navigateur bloque alors les scripts du site.
-      // On affiche au moins les textes. Voir README.md pour l'aperçu complet.
-      if (location.protocol === 'file:') document.documentElement.classList.add('sans3d');
+      // Sans script, la page garde la classe « sans3d » : ses textes s'affichent l'un sous
+      // l'autre. C'est aussi le cas par double-clic (file://), où les scripts sont bloqués.
+      if (location.protocol !== 'file:') document.documentElement.classList.remove('sans3d');
+      // Un script du site n'a pas pu être chargé : retour à l'affichage sans 3D.
+      addEventListener(
+        'error',
+        ({ target }) => {
+          if (target.tagName === 'SCRIPT') document.documentElement.classList.add('sans3d');
+        },
+        true,
+      );
     </script>
   </head>
   <body data-empreinte={empreinte}>
