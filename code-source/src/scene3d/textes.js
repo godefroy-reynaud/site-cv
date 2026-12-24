@@ -76,6 +76,8 @@ export function creerTextes() {
    */
   function animer(t, scene) {
     montrer(accueil, 1 - adoucir(0.7, 1.35, t), -40 * adoucir(0.5, 1.45, t));
+    // transparent mais présent : c'est le titre de la page pour les lecteurs d'écran
+    accueil.style.visibility = 'visible';
     montrer(indication, 1 - adoucir(0.1, 0.5, t));
     for (const { element, debut, fin } of legendes) {
       const entree = adoucir(debut, debut + 0.3, t);
