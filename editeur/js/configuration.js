@@ -13,12 +13,13 @@
    * @typedef {Object} Champ
    * @property {string} cle Nom du champ dans contenu.json.
    * @property {string} nom Nom affiché.
-   * @property {'texte'|'long'|'case'|'date'|'fin'|'projet'|'lignes'|'liens'|'images'} type
+   * @property {'texte'|'long'|'case'|'date'|'fin'|'choix'|'projet'|'lignes'|'liens'|'images'} type
    *   Type du champ. Chaque type est dessiné par une fonction de champs.js.
    * @property {boolean} [requis] Vrai si le champ est obligatoire.
    * @property {string} [aide] Texte d'aide affiché sous le nom.
    * @property {'email'|'url'} [format] Format vérifié par validation.js.
    * @property {string} [ajout] Texte du bouton d'ajout (type « lignes »).
+   * @property {Object<string, string>} [options] Valeur enregistrée -> nom affiché (type « choix »).
    * @property {boolean} [multiligne] Lignes longues, sur plusieurs lignes d'écran (type « lignes »).
    */
 
@@ -72,6 +73,27 @@
       ],
     },
 
+    essentiel: {
+      nom: 'L’essentiel',
+      ajout: 'Ajouter un fait',
+      sansTitre: 'Nouveau fait',
+      champs: [
+        {
+          cle: 'titre',
+          nom: 'Intitulé',
+          type: 'texte',
+          requis: true,
+          aide: 'Un ou deux mots, par exemple « Formation ».',
+        },
+        {
+          cle: 'texte',
+          nom: 'Texte',
+          type: 'long',
+          aide: 'Une phrase courte, lisible en quelques secondes.',
+        },
+      ],
+    },
+
     experiences: {
       nom: 'Expériences',
       ajout: 'Ajouter une expérience',
@@ -81,6 +103,17 @@
         { cle: 'titre', nom: 'Titre', type: 'texte', requis: true },
         { cle: 'organisation', nom: 'Entreprise ou organisme', type: 'texte' },
         { cle: 'lieu', nom: 'Lieu', type: 'texte' },
+        {
+          cle: 'categorie',
+          nom: 'Catégorie',
+          type: 'choix',
+          options: {
+            technique: 'Expérience technique',
+            equipe: 'Responsabilité d’équipe',
+            formation: 'Formation',
+          },
+          aide: 'Groupe dans lequel l’expérience est affichée.',
+        },
         { cle: 'debut', nom: 'Début', type: 'date', requis: true },
         { cle: 'fin', nom: 'Fin', type: 'fin' },
         {
@@ -88,6 +121,12 @@
           nom: 'À la une',
           type: 'case',
           aide: 'Affichée dans la traînée de l’avion, qui en montre quatre au maximum.',
+        },
+        {
+          cle: 'resultat',
+          nom: 'Fait marquant',
+          type: 'texte',
+          aide: 'Deux à cinq mots affichés dans la frise, par exemple « 10 équipiers encadrés ».',
         },
         {
           cle: 'resume',

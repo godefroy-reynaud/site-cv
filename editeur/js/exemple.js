@@ -12,14 +12,17 @@
       texte: 'Quelques phrases de présentation.',
       email: 'prenom.nom@example.com',
     },
+    essentiel: [{ id: 'formation', titre: 'Formation', texte: 'Une école d’ingénieurs.' }],
     experiences: [
       {
         id: 'stage',
         titre: 'Stage de recherche',
         organisation: 'Laboratoire Exemple',
         lieu: 'Lyon',
+        categorie: 'technique',
         debut: '2026-06',
         fin: '2026-08',
+        resultat: 'Prototype livré',
         resume: 'Un résumé en une phrase.',
         points: ['Un premier résultat', 'Un second résultat'],
         aLaUne: true,

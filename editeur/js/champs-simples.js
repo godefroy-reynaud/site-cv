@@ -1,5 +1,5 @@
 /**
- * @file Champs à saisie unique : texte, texte long, case à cocher et choix d'un projet.
+ * @file Champs à saisie unique : texte, texte long, case à cocher et listes déroulantes.
  *
  * Le type Contexte, reçu par chaque fonction, est décrit dans champs-communs.js.
  */
@@ -61,20 +61,26 @@
     );
   }
 
+  /** Liste déroulante dont les choix sont décrits dans configuration.js. */
+  function creerChoix(contexte) {
+    return creerListeDeroulante(contexte, Object.entries(contexte.champ.options));
+  }
+
   /** Liste déroulante des projets existants. */
   function creerChoixProjet(contexte) {
-    const { element, champ, signaler } = contexte;
-    const options = etat.contenu.projets.map((projet) =>
-      creerElement(
-        'option',
-        {
-          value: projet.id,
-          selected: projet.id === element[champ.cle],
-        },
-        projet.titre || 'Projet sans titre',
-      ),
-    );
+    const projets = etat.contenu.projets.map(({ id, titre }) => [id, titre || 'Projet sans titre']);
+    return creerListeDeroulante(contexte, projets);
+  }
 
+  /**
+   * Partie commune aux deux listes déroulantes.
+   *
+   * @param {Contexte} contexte
+   * @param {Array<[string, string]>} choix Paires [valeur enregistrée, nom affiché].
+   * @returns {HTMLElement}
+   */
+  function creerListeDeroulante(contexte, choix) {
+    const { element, champ, signaler } = contexte;
     return creerCadreSimple(
       contexte,
       creerElement(
@@ -86,11 +92,13 @@
             signaler();
           },
         },
-        creerElement('option', { value: '' }, 'Aucun'),
-        options,
+        creerElement('option', { value: '' }, champ.type === 'projet' ? 'Aucun' : 'Aucune'),
+        choix.map(([valeur, nom]) =>
+          creerElement('option', { value: valeur, selected: valeur === element[champ.cle] }, nom),
+        ),
       ),
     );
   }
 
-  Editeur.champsSimples = { creerTexte, creerTexteLong, creerCase, creerChoixProjet };
+  Editeur.champsSimples = { creerTexte, creerTexteLong, creerCase, creerChoix, creerChoixProjet };
 })((window.Editeur ||= {}));

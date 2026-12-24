@@ -7,7 +7,7 @@
 (function (Editeur) {
   'use strict';
 
-  const { creerTexte, creerTexteLong, creerCase, creerChoixProjet } = Editeur.champsSimples;
+  const { creerTexte, creerTexteLong, creerCase, creerChoix, creerChoixProjet } = Editeur.champsSimples;
   const { creerDate, creerDateFin } = Editeur.champsDates;
   const { creerLignes, creerLiens } = Editeur.champsListes;
   const { creerImages } = Editeur.champsImages;
@@ -17,6 +17,7 @@
     texte: creerTexte,
     long: creerTexteLong,
     case: creerCase,
+    choix: creerChoix,
     projet: creerChoixProjet,
     date: creerDate,
     fin: creerDateFin,
