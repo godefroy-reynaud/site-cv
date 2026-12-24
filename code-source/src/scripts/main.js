@@ -24,6 +24,8 @@ document.querySelector('#voir-cv').addEventListener('click', (evenement) => {
   evenement.preventDefault();
   const profil = document.querySelector('#profil');
   profil.scrollIntoView({ behavior: calme ? 'instant' : 'smooth' });
+  // le bouton disparaît à l'arrivée : la navigation au clavier reprend dans le CV
+  profil.focus({ preventScroll: true });
 });
 
 chargerContenu({

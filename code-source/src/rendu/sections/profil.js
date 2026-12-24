@@ -10,7 +10,7 @@ import { echapper } from '../texte.js';
  */
 export function afficherProfil({ profil = {} }) {
   return `
-    <section id="profil">
+    <section id="profil" tabindex="-1">
       <p class="chapeau">${echapper(profil.texte)}</p>
       <p class="actions">
         ${afficherBoutonCv(profil.cvPdf)}
