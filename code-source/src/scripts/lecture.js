@@ -19,7 +19,9 @@ const HAUTEUR_ENTETE = 90;
  */
 export function creerLecture({ calme }) {
   const piste = document.querySelector('#piste');
-  const liens = [...document.querySelectorAll('header nav a')];
+  const menu = document.querySelector('header nav');
+  const liens = [...menu.querySelectorAll('a')];
+  let lienActif;
   let position = 0;
   let frise;
 
@@ -38,10 +40,12 @@ export function creerLecture({ calme }) {
       return section?.getBoundingClientRect().top < innerHeight * REPERE_MENU;
     };
     const actif = liens.findLast(estAtteinte);
-    for (const lien of liens) {
-      if (lien === actif) lien.setAttribute('aria-current', 'true');
-      else lien.removeAttribute('aria-current');
-    }
+    if (actif === lienActif) return;
+    lienActif?.removeAttribute('aria-current');
+    actif?.setAttribute('aria-current', 'true');
+    lienActif = actif;
+    // sur téléphone, le menu défile pour garder le lien actif visible
+    if (actif) menu.scrollTo({ left: actif.offsetLeft - menu.offsetLeft - 40 });
   }
 
   /** Met la page à jour à chaque défilement. */

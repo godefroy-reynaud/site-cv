@@ -20,8 +20,8 @@ const SECTIONS = [
   afficherProfil,
   afficherExperiences,
   afficherProjets,
-  afficherFacon,
   afficherCompetences,
+  afficherFacon,
   afficherEngagements,
   afficherContact,
 ];

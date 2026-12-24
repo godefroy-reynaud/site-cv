@@ -1,18 +1,23 @@
 ---
 /**
- * En-tête : le bouton « Voir le CV » pendant l'animation, puis le nom et le menu.
+ * En-tête : le bouton « Voir le CV » pendant l'animation, puis le nom, le menu
+ * et l'accès direct au CV en PDF.
  */
+import { afficherBoutonCv } from '../rendu/elements.js';
+
 interface Props {
   nom: string;
+  /** Nom du fichier PDF, placé à côté de contenu.json. */
+  cvPdf?: string;
 }
-const { nom } = Astro.props;
+const { nom, cvPdf } = Astro.props;
 
 /** Identifiant de la section (voir rendu/sections/) et texte du lien. */
 const MENU = [
   { id: 'experiences', texte: 'Expériences' },
   { id: 'projets', texte: 'Projets' },
-  { id: 'facon', texte: 'Façon de travailler' },
   { id: 'competences', texte: 'Compétences' },
+  { id: 'facon', texte: 'Façon de travailler' },
   { id: 'engagements', texte: 'Aviation' },
   { id: 'contact', texte: 'Contact' },
 ];
@@ -27,6 +32,7 @@ const MENU = [
       <a href={`#${id}`}>{texte}</a>
     ))}
   </nav>
+  <Fragment set:html={afficherBoutonCv(cvPdf)} />
   <a id="voir-cv" href="#profil">
     Voir le CV
   </a>
