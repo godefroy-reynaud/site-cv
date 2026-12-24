@@ -1,0 +1,54 @@
+/* Profil : la présentation à gauche, l'essentiel à droite. */
+#profil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(36px, 6vw, 96px);
+  align-items: start;
+}
+
+/* Nom et titre : à l'écran, l'animation les montre déjà. Voir impression.css. */
+.identite {
+  display: none;
+}
+
+#profil .chapeau {
+  font-size: clamp(22px, 2.1vw, 29px);
+}
+
+#profil .actions {
+  gap: 10px 26px;
+}
+
+.essentiel > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 2px 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--trait);
+}
+
+.essentiel > div:last-child {
+  border-bottom: 1px solid var(--trait);
+}
+
+.essentiel dt {
+  color: var(--lien);
+}
+
+.essentiel dd {
+  margin: 0;
+  color: var(--glace);
+  font-weight: 550;
+}
+
+@media (max-width: 960px) {
+  #profil {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .essentiel > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

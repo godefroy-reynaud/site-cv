@@ -75,7 +75,7 @@
   display: block;
   margin-top: clamp(56px, 7vw, 96px);
   padding-top: 28px;
-  border-top: 1px solid #17395c;
+  border-top: 1px solid var(--trait);
   font-size: clamp(26px, 3.4vw, 46px);
   font-weight: 650;
   line-height: 1.15;

@@ -4,7 +4,7 @@
   grid-template-columns: 250px minmax(0, 1fr);
   gap: 6px 50px;
   padding: 20px 0;
-  border-top: 1px solid #17395c;
+  border-top: 1px solid var(--trait);
 }
 
 #competences dt {
