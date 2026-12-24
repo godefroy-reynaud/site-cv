@@ -46,12 +46,12 @@ export function afficherLienExterne(adresse, texte, style = 'lien') {
 }
 
 /**
- * Bouton de téléchargement du CV.
+ * Bouton qui ouvre le CV en PDF, dans un nouvel onglet.
  * @param {string} [fichier] nom du PDF, placé à côté de contenu.json
  * @returns {string}
  */
 export function afficherBoutonCv(fichier) {
   if (!fichier) return '';
   const adresse = nettoyerNomDeFichier(fichier);
-  return `<a class="bouton" href="${adresse}" target="_blank" rel="noopener">Télécharger le CV en PDF</a>`;
+  return `<a class="bouton" href="${adresse}" target="_blank" rel="noopener">CV en PDF</a>`;
 }

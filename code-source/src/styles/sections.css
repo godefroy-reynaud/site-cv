@@ -38,13 +38,13 @@
   list-style: none;
   max-width: 64ch;
 }
-#suite .quoi li,
+#suite .experience li,
 .facon li {
   position: relative;
   padding: 3px 0 3px 22px;
 }
 
-#suite .quoi li::before,
+#suite .experience li::before,
 .facon li::before {
   content: '';
   position: absolute;

@@ -1,33 +1,34 @@
 /**
- * @file Suit la lecture du CV : l'avion descend le long des expériences et le
+ * @file Suit la lecture du CV : l'avion parcourt la frise des expériences et le
  * menu souligne la section affichée.
  */
 
-/** Hauteur du point de lecture dans la fenêtre, de 0 (haut) à 1 (bas). */
-const REPERE_AVION = 0.6;
+// Hauteurs dans la fenêtre, de 0 (haut) à 1 (bas).
+/** Hauteur de la frise quand l'avion part, puis quand il arrive à aujourd'hui. */
+const DEPART_AVION = 0.85;
+const ARRIVEE_AVION = 0.35;
+/** Une section est lue quand son début dépasse cette hauteur. */
 const REPERE_MENU = 0.45;
 const HAUTEUR_ENTETE = 90;
 
 /**
  * Démarre le suivi.
+ * @param {{calme: boolean}} options calme : la frise reste complète, sans mouvement
  * @returns {{actualiser: () => void, lirePosition: () => number}} actualiser : les textes
  *   ont changé ; lirePosition : dernier défilement connu dans le CV
  */
-export function creerLecture() {
+export function creerLecture({ calme }) {
   const piste = document.querySelector('#piste');
   const liens = [...document.querySelectorAll('header nav a')];
   let position = 0;
-  let fil;
-  let jalons;
+  let frise;
 
-  /** Place l'avion à hauteur de lecture et allume les jalons dépassés. */
+  /** Fait avancer l'avion sur la frise, qui se dessine derrière lui. */
   function avancerAvion() {
-    const { top, height } = fil.getBoundingClientRect();
-    const distance = Math.min(height, Math.max(0, innerHeight * REPERE_AVION - top));
-    fil.style.setProperty('--avancement', `${distance}px`);
-    for (const jalon of jalons) {
-      jalon.classList.toggle('passe', jalon.offsetTop + 12 < distance);
-    }
+    if (calme || !frise) return;
+    const hauteur = frise.getBoundingClientRect().top / innerHeight;
+    const avancement = (DEPART_AVION - hauteur) / (DEPART_AVION - ARRIVEE_AVION);
+    frise.style.setProperty('--avancement', Math.min(1, Math.max(0, avancement)).toFixed(4));
   }
 
   /** Souligne dans le menu la dernière section atteinte. */
@@ -56,8 +57,7 @@ export function creerLecture() {
 
   /** Retrouve les éléments de la page, après un changement de contenu. */
   function actualiser() {
-    fil = document.querySelector('.fil');
-    jalons = [...document.querySelectorAll('.jalon')];
+    frise = document.querySelector('.frise');
     suivre();
   }
 
