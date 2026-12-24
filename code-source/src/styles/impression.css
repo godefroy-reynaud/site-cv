@@ -67,14 +67,10 @@
     break-after: avoid;
   }
   .experience,
-  .projet,
   .petit,
   .engagements li,
   #competences dl > div {
     break-inside: avoid;
-  }
-  .projet figure {
-    display: none;
   }
   .vedette {
     max-width: 8cm;

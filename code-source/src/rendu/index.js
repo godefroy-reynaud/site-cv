@@ -10,7 +10,6 @@ import { afficherEngagements } from './sections/engagements.js';
 import { afficherExperiences } from './sections/experiences.js';
 import { afficherFacon } from './sections/facon.js';
 import { afficherProfil } from './sections/profil.js';
-import { afficherProjets } from './sections/projets.js';
 
 export { afficherAccueil, afficherEtapes } from './sections/accueil.js';
 export { afficherPagesProjet } from './sections/projets.js';
@@ -19,7 +18,6 @@ export { afficherPagesProjet } from './sections/projets.js';
 const SECTIONS = [
   afficherProfil,
   afficherExperiences,
-  afficherProjets,
   afficherCompetences,
   afficherFacon,
   afficherEngagements,

@@ -51,7 +51,7 @@ function afficherExperience(experience, projets) {
       <p>${echapper(resume)}</p>
       ${puces(points)}
       ${outils && `<ul class="outils" aria-label="Outils et méthodes">${outils}</ul>`}
-      ${projet ? `<a class="lien" href="#projet-${echapper(projet.id)}" aria-label="Voir le projet : ${echapper(projet.titre)}">Voir le projet</a>` : ''}
+      ${projet ? `<a class="lien" href="#projet-${echapper(projet.id)}" aria-label="Voir le projet en détail : ${echapper(projet.titre)}">Voir le projet en détail</a>` : ''}
       ${vignettes && `<div class="vignettes">${vignettes}</div>`}
     </article>`;
 }

@@ -43,7 +43,6 @@
         titre: 'Assistant documentaire',
         resume: 'Un projet d’exemple.',
         technologies: ['Python', 'SQL'],
-        aLaUne: true,
       },
     ],
     facon: [

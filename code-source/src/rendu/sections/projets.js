@@ -1,42 +1,8 @@
 /**
- * @file Section « Projets » et page détaillée de chaque projet.
+ * @file Page détaillée de chaque projet, ouverte depuis l'expérience liée.
  */
 import { afficherImage, afficherLienExterne } from '../elements.js';
 import { echapper, joindre, nettoyer, paragraphes } from '../texte.js';
-
-/**
- * @param {object} projet
- * @returns {string}
- */
-function afficherCarte({ id, titre, resume, images }) {
-  const [image] = nettoyer(images);
-  return `
-    <a class="projet" href="#projet-${echapper(id)}">
-      ${image ? afficherImage(image) : '<figure></figure>'}
-      <div>
-        <h3>${echapper(titre)}</h3>
-        <p>${echapper(resume)}</p>
-      </div>
-    </a>`;
-}
-
-/**
- * Affiche tous les projets, ceux « à la une » en premier.
- * @param {object} contenu
- * @returns {string}
- */
-export function afficherProjets({ projets }) {
-  const tous = nettoyer(projets);
-  const ordonnes = [
-    ...tous.filter((projet) => projet.aLaUne),
-    ...tous.filter((projet) => !projet.aLaUne),
-  ];
-  return `
-    <section id="projets">
-      <h2>Projets</h2>
-      <div class="mur">${joindre(ordonnes, afficherCarte)}</div>
-    </section>`;
-}
 
 /**
  * Une partie de la page projet, ou rien si le texte est vide.
@@ -53,9 +19,10 @@ function afficherPartie(titre, contenuHtml) {
  * @param {object} projet
  * @param {number} rang
  * @param {object[]} tous
+ * @param {string} retour identifiant de la section où revenir
  * @returns {string}
  */
-function afficherPageProjet(projet, rang, tous) {
+function afficherPageProjet(projet, rang, tous, retour) {
   const suivant = tous.length > 1 ? tous[(rang + 1) % tous.length] : null;
   const images = nettoyer(projet.images);
   const outils = joindre(projet.technologies, (outil) => `<span>${echapper(outil)}</span>`);
@@ -64,7 +31,7 @@ function afficherPageProjet(projet, rang, tous) {
   );
   return `
     <article class="fiche">
-      <a class="lien retour" href="#projets">Tous les projets</a>
+      <a class="lien retour" href="#${echapper(retour)}">Retour aux expériences</a>
       <h1 tabindex="-1">${echapper(projet.titre)}</h1>
       <p class="chapeau">${echapper(projet.resume)}</p>
       <div class="galerie ${images.length > 1 ? 'plusieurs' : ''}">
@@ -86,12 +53,16 @@ function afficherPageProjet(projet, rang, tous) {
  * @param {object} contenu
  * @returns {string}
  */
-export function afficherPagesProjet({ projets }) {
+export function afficherPagesProjet({ projets, experiences }) {
+  const trouverRetour = ({ id }) => {
+    const liee = nettoyer(experiences).find((experience) => experience.projet === id);
+    return liee ? `exp-${liee.id}` : 'experiences';
+  };
   return nettoyer(projets)
     .map(
       (projet, rang, tous) => `
         <template data-projet="${echapper(projet.id)}" data-titre="${echapper(projet.titre)}">
-          ${afficherPageProjet(projet, rang, tous)}
+          ${afficherPageProjet(projet, rang, tous, trouverRetour(projet))}
         </template>`,
     )
     .join('');

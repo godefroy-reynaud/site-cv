@@ -45,7 +45,6 @@ L'ordre d'affichage est l'ordre des listes.
       "appris": "",
       "technologies": [""],
       "liens": [{ "texte": "", "url": "" }],
-      "aLaUne": true,
       "images": []
     }
   ],
@@ -64,7 +63,7 @@ L'ordre d'affichage est l'ordre des listes.
 - `emailMasque` : adresse e-mail encodée en base64 puis écrite à l'envers, pour gêner les robots. L'éditeur l'affiche en clair et la masque à l'enregistrement. Ne pas ajouter de champ `email` en clair : le fichier est public.
 - `essentiel` : les faits à lire en premier, affichés à côté de la présentation. Cinq ou six au maximum.
 - `categorie` d'une expérience : `technique`, `equipe` ou `formation`. Elle décide du groupe où l'expérience s'affiche. Sans catégorie : « Autres expériences », en dernier.
-- `projet` : id d'un projet, ou vide.
+- `projet` : id d'un projet, ou vide. La page d'un projet s'ouvre depuis l'expérience qui lui est liée : un projet lié à aucune expérience n'est pas accessible depuis le CV.
 - `aLaUne` sur une expérience : elle apparaît dans la traînée de l'avion.
 
 - `profil.accroche` : ligne courte sous le titre, sur la première page.

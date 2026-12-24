@@ -135,7 +135,12 @@
           ajout: 'Ajouter un point',
           multiligne: true,
         },
-        { cle: 'projet', nom: 'Projet lié', type: 'projet' },
+        {
+          cle: 'projet',
+          nom: 'Projet lié',
+          type: 'projet',
+          aide: 'Ajoute le bouton « Voir le projet en détail » à l’expérience.',
+        },
         { cle: 'images', nom: 'Images', type: 'images' },
       ],
     },
@@ -146,7 +151,6 @@
       sansTitre: 'Nouveau projet',
       champs: [
         { cle: 'titre', nom: 'Titre', type: 'texte', requis: true },
-        { cle: 'aLaUne', nom: 'À la une', type: 'case', aide: 'Mis en avant sur le site.' },
         { cle: 'resume', nom: 'Résumé', type: 'long', aide: 'Une ou deux phrases.' },
         { cle: 'probleme', nom: 'Problème', type: 'long' },
         { cle: 'role', nom: 'Rôle', type: 'long' },

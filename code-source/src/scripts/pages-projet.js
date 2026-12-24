@@ -55,8 +55,8 @@ export function creerPagesProjet({ lirePosition, surRetour }) {
 
     // retour là où on lisait, sauf si le menu demande une autre section
     const section = document.getElementById(location.hash.slice(1));
-    const retourAuxProjets = !section || section.id === 'projets';
-    if (retourAuxProjets && positionAvantOuverture !== null) {
+    const retourALaLecture = !section || section.classList.contains('experience');
+    if (retourALaLecture && positionAvantOuverture !== null) {
       scrollTo({ top: positionAvantOuverture, behavior: 'instant' });
     } else {
       section?.scrollIntoView({ behavior: 'instant' });
