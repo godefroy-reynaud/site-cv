@@ -170,8 +170,3 @@ footer {
     scroll-behavior: auto;
   }
 }
-@media print {
-  #fond {
-    display: none;
-  }
-}

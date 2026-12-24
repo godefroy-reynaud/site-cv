@@ -1,0 +1,91 @@
+/* Impression : texte sombre sur papier blanc, sans animation ni navigation. */
+@media print {
+  :root {
+    color-scheme: light;
+    --nuit: #fff;
+    --glace: #04122a;
+    --texte: #1c2b3a;
+    --doux: #47596b;
+    --lien: #0b5c8a;
+    --cyan: #0b5c8a;
+    --trait: #b9c8d4;
+  }
+
+  #piste,
+  #fond,
+  header,
+  footer,
+  .curseur,
+  .actions,
+  .experience .lien,
+  #contact {
+    display: none;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .identite {
+    display: block;
+    grid-column: 1 / -1;
+    font-size: 17pt;
+    font-weight: 700;
+  }
+
+  #suite .identite {
+    margin: 0;
+    max-width: none;
+    color: var(--glace);
+  }
+
+  /* les barres de la frise gardent leur couleur */
+  .piste i {
+    print-color-adjust: exact;
+    box-shadow: none;
+  }
+  .equipe {
+    --barre: #7d97ab;
+  }
+
+  #suite > section,
+  #suite #facon {
+    margin: 0;
+    padding: 24pt 0 0;
+    background: none;
+  }
+  #suite h2 {
+    margin-bottom: 12pt;
+    font-size: 19pt;
+  }
+  #suite .grand p,
+  #suite .grand li {
+    color: var(--texte);
+    font-size: 11pt;
+  }
+  .grand h3 {
+    font-size: 14pt;
+  }
+  .groupe {
+    padding-top: 18pt;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .experience,
+  .projet,
+  .frise li,
+  .petit,
+  .engagements li,
+  #competences dl > div {
+    break-inside: avoid;
+  }
+  .projet figure {
+    display: none;
+  }
+  .vedette {
+    max-width: 8cm;
+  }
+}

@@ -118,8 +118,3 @@ header nav a {
     padding: 0 10px;
   }
 }
-@media print {
-  header {
-    display: none;
-  }
-}

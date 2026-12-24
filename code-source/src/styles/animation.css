@@ -156,8 +156,3 @@
 .sans3d #instruments {
   display: none;
 }
-@media print {
-  #piste {
-    display: none;
-  }
-}
